@@ -1,7 +1,10 @@
 wget \
   --mirror \
-  --page-requisites \
-  --adjust-extension \
   --convert-links \
+  --adjust-extension \
+  --page-requisites \
+  --span-hosts \
   --no-parent \
-https://code.metcarob.com
+  --domains code.metcarob.com \
+  --execute robots=off \
+  https://code.metcarob.com
