@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://code.metcarob.com/core/misc/favicon.ico" type="image/png" />
+<link rel="canonical" href="19.html" />
+<link rel="shortlink" href="19.html" />
+<link rel="revision" href="19.html" />
+
+    <title>Basic PLSQL Reference | code.metcarob.com</title>
+    <link rel="stylesheet" media="all" href="https://code.metcarob.com/core/assets/vendor/normalize-css/normalize.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/misc/normalize-fixes.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/ajax-progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/align.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/autocomplete-loading.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/fieldgroup.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/container-inline.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/clearfix.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/details.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/hidden.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/item-list.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/js.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/nowrap.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/position-container.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/reset-appearance.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/resize.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/sticky-header.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-counter.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-counters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-general-info.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tabledrag.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tablesort.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tree-child.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/views/views.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../modules/contrib/geshifilter/assets/css/geshifilter.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/base/elements.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/layout.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/action-links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/collapse-processed.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/container-inline.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/details.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/exposed-filters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/icons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/inline-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/more-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabledrag.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tableselect.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tablesort.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/textarea.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/book.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/captions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/comments.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/contextual.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/demo-block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/dropbutton.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-top.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/feed-icon.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/forum.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/header.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/help.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/highlighted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list-group.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/main-content.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node-preview.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/page-title.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/panel.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/primary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-results.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/secondary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/shortcut.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/skip-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/sidebar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-branding.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-footer.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/table.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tablesort-indicator.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/text-formatted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/toolbar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-bottom.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/password-suggestions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui.widget.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/vertical-tabs.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/views.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/buttons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/image-button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../sites/default/files/color/bartik-8954c513/colors.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="print" href="https://code.metcarob.com/core/themes/bartik/css/print.css?qzj0sr" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first path-node page-node-type-article">
+        <a href="19.html#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner">
+      <div class="section layout-container clearfix">
+        
+          <div class="clearfix region region-header">
+    <div id="block-googlesearch" class="block block-block-content block-block-contenta7ef6e2d-b424-48f1-a41c-e403d844ec1d">
+  
+      <h2>Google Search</h2>
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><form action="https://www.google.com/search" method="get" class="search-form">
+  <input type="hidden" name="q" value="site:code.metcarob.com" />
+
+  <input
+    type="search"
+    name="q"
+    placeholder="Search this site..."
+    title="Search this site"
+    size="15"
+    maxlength="128"
+    class="form-search"
+  />
+
+  <input type="submit" value="Search" class="search-form__submit button" />
+</form></div>
+      
+    </div>
+  </div>
+<div id="block-bartik-branding" class="clearfix site-branding block block-system block-system-branding-block">
+  
+    
+        <a href="../../index.html" rel="home" class="site-branding__logo">
+      <img src="../../sites/default/files/coder_symbol_small.png" alt="Home" />
+    </a>
+        <div class="site-branding__text">
+              <div class="site-branding__name">
+          <a href="../../index.html" title="Home" rel="home">code.metcarob.com</a>
+        </div>
+                    <div class="site-branding__slogan">Robert Metcalf's Personal Notebook and Blog Site</div>
+          </div>
+  </div>
+<div id="block-replacementsitebranding" class="block block-block-content block-block-content2044453f-0fb2-421e-9e00-7fde9f4d1bf0">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p align="right">
+<a href="http://www.twitter.com/@metcarob">@metcarob on Twitter</a><br />
+<a href="https://github.com/rmetcalf9">rmetcalf9 on GitHub</a> and <a href="https://gitlab.com/rmetcalf9">GitLab</a><br />
+<a href="https://www.linkedin.com/in/robertjamesmetcalf/">robertjamesmetcalf on LinkedIn</a>
+</p>
+</div>
+      
+    </div>
+  </div>
+
+  </div>
+
+          <div class="region region-primary-menu">
+    
+<nav role="navigation" aria-labelledby="block-bartik-main-menu-menu" id="block-bartik-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-bartik-main-menu-menu">Main navigation</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-bartik-main-menu"></div>
+      <div class="menu-toggle-target" id="hide-block-bartik-main-menu"></div>
+      <a class="menu-toggle" href="19.html#show-block-bartik-main-menu">Show &mdash; Main navigation</a>
+      <a class="menu-toggle menu-toggle--hide" href="19.html#hide-block-bartik-main-menu">Hide &mdash; Main navigation</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../my-blog.html" title="Robert Metcalfs Blog" data-drupal-link-system-path="my-blog">My Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../all-articles.html" data-drupal-link-system-path="all-articles">All Rough Content</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../taxonomy-all-terms.html" data-drupal-link-system-path="taxonomy-all-terms">Taxonomy</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+      </div>
+    </header>
+          <div class="highlighted">
+        <aside class="layout-container section clearfix" role="complementary">
+            <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper layout-container clearfix">
+      <div id="main" class="layout-main clearfix">
+          <div class="region region-breadcrumb">
+    <div id="block-bartik-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+    <ol>
+          <li>
+                  <a href="../index.html">Home</a>
+              </li>
+          <li>
+                  <a href="../node.html">Node</a>
+              </li>
+        </ol>
+  </nav>
+
+    </div>
+  </div>
+
+  </div>
+
+        <main id="content" class="column main-content" role="main">
+          <section class="section">
+            <a id="main-content" tabindex="-1"></a>
+              <div class="region region-content">
+    <div id="block-bartik-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+
+  <h1 class="title page-title"><span property="schema:name" class="field field--name-title field--type-string field--label-hidden">Basic PLSQL Reference</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-bartik-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+<article data-history-node-id="19" role="article" about="/index.php/node/19" typeof="schema:Article" class="node node--type-article node--promoted node--view-mode-full clearfix">
+  <header>
+    
+            <span property="schema:name" content="Basic PLSQL Reference" class="rdf-meta hidden"></span>
+  <span property="schema:interactionCount" content="UserComments:0" class="rdf-meta hidden"></span>
+
+          <div class="node__meta">
+        <article typeof="schema:Person" about="/user/1" class="profile">
+  </article>
+
+        <span>
+          Submitted by <span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"><span lang="" about="/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="">code_admin</span></span>
+ on <span property="schema:dateCreated" content="2018-07-11T17:36:31+00:00" class="field field--name-created field--type-created field--label-hidden">Wed, 07/11/2018 - 18:36</span>
+        </span>
+          <span property="schema:dateCreated" content="2018-07-11T17:36:31+00:00" class="rdf-meta hidden"></span>
+
+      </div>
+      </header>
+  <div class="node__content clearfix">
+    
+            <div property="schema:text" class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h1>Combining Text Rows together</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">CREATE OR REPLACE TYPE Robert AS TABLE OF VARCHAR2(4000);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;SELECT &nbsp; &nbsp; &nbsp; last_name,</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; CAST(COLLECT(employee_number) as Robert) as Emp_Num</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;FROM &nbsp; &nbsp;per_all_people_f</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;where &nbsp; business_group_id = 101</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;and &nbsp; &nbsp; sysdate between effective_start_date and effective_end_date</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;and &nbsp; &nbsp; employee_number is not null</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; and &nbsp; &nbsp; &nbsp;last_name = 'Abdi'</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Another Alternative</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">SELECT last_name,</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;count(*),</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;LTRIM(MAX(SYS_CONNECT_BY_PATH(employee_number,','))</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;KEEP (DENSE_RANK LAST ORDER BY curr),',') AS employees</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">FROM &nbsp; (SELECT last_name,</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;employee_number,</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ROW_NUMBER() OVER (PARTITION BY last_name ORDER BY employee_number) AS curr,</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;ROW_NUMBER() OVER (PARTITION BY last_name ORDER BY employee_number) -1 AS prev</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;FROM &nbsp;per_all_people_f</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;where business_group_id = 101</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;and sysdate between effective_start_date and effective_end_date</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;and employee_number is not null</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;--AND LAST_NAME = 'Abdi' </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">GROUP BY last_name</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">CONNECT BY prev = PRIOR curr AND last_name = PRIOR last_name</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">START WITH curr = 1</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Find if string is numeric</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">if nvl(LENGTH(TRIM(TRANSLATE(string1, ' +-.0123456789', ' '))),-1)=-1 then</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;c := to_number(string1); &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">end if;</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Commit every X</h1>
+<p>The following code will execute a commit every 500 rows. (if l_num_items is the row counter)</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">--commit every x</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">if mod(l_num_items,500)=0 then </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp;commit;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">end if;</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>While Loop which times out</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">set serveroutput on</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">declare</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; l_startTime TIMESTAMP;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; l_timeElapsed INTERVAL DAY(3) TO SECOND(3);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; l_intervalToWait INTERVAL DAY(3) TO SECOND(3) := INTERVAL '6' SECOND;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">begin</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dbms_output.put_line('Start');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; l_startTime := SYSTIMESTAMP;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dbms_output.put_line('Set start time to: ' || to_char(l_startTime));</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; while true</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; LOOP</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; l_timeElapsed := SYSTIMESTAMP - l_startTime;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; if l_timeElapsed&gt;l_intervalToWait then </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; exit;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; end if;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; END LOOP;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbmS_output.put_line(l_timeElapsed);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbms_output.put_line(EXTRACT(DAY FROM l_timeElapsed) || ' days');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbms_output.put_line(EXTRACT(HOUR FROM l_timeElapsed) || ' hours');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbms_output.put_line(EXTRACT(MINUTE FROM l_timeElapsed) || ' minutes');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbms_output.put_line(EXTRACT(SECOND FROM l_timeElapsed) || ' seconds');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dbms_output.put_line('End');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">end;</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Record Type Syntax</h1>
+<p>Record structure</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">TYPE Pack_Item IS Record (</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; xMode varchar2(255), &nbsp; &nbsp; final_file_name varchar2(2048),</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; file_handle UTL_FILE.FILE_TYPE, &nbsp; &nbsp; d Pack_Item_Data</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Type Pack_Item_tab IS TABLE OF Pack_Item INDEX BY PLS_INTEGER;</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">set serveroutput on;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">declare</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; TYPE xref_Item IS RECORD (</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;xref_table_name VARCHAR2(255), &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;ebiz_seq VARCHAR2(255),</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp;ebiz_table_name VARCHAR2(255)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;TYPE xref_Item_tab IS TABLE OF xref_Item INDEX BY PLS_INTEGER;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;dat xref_Item_tab;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp;l_c pls_integer;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">begin</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dbms_output.put_line('--Start');</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dat(0).xref_table_name := 'XREF_CUSTOMERPARTY_ACCTID';</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dat(0).ebiz_seq := 'ff';</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; dat(0).ebiz_table_name := 'ff';</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; l_c := dat.FIRST;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; while (l_c is not null)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; loop</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; dbms_output.put_line(dat(l_c).xref_table_name);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; l_c := dat.NEXT(l_c);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; END LOOP; </div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+      <div class="field field--name-field-tags field--type-entity-reference field--label-above clearfix">
+      <h3 class="field__label">Tags</h3>
+    <ul class="links field__items">
+          <li><a href="../taxonomy/term/5.html" property="schema:about" hreflang="en">Oracle</a></li>
+          <li><a href="../taxonomy/term/4.html" property="schema:about" hreflang="en">PLSQL</a></li>
+      </ul>
+</div>
+<section rel="schema:comment" class="field field--name-comment field--type-comment field--label-above comment-wrapper">
+  
+  
+
+  
+</section>
+
+  <div class="field field--name-field-rjm-article-type field--type-list-string field--label-above">
+    <div class="field__label">RJM Article Type</div>
+              <div class="field__item">Quick Reference</div>
+          </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+  </div>
+
+          </section>
+        </main>
+                  <div id="sidebar-first" class="column sidebar">
+            <aside class="section" role="complementary">
+                <div class="region region-sidebar-first">
+    <div class="views-element-container block block-views block-views-blockrjm-blog-block-1" id="block-views-block-rjm-blog-block-1">
+  
+      <h2><a href="../../my-blog.html">Roberts Blog</a></h2>
+    
+      <div class="content">
+      <div><div class="view view-rjm-blog view-id-rjm_blog view-display-id-block_1 js-view-dom-id-9b455a37ebe05ce1d1e7c95afded1fa5c681d45c65ed76eb44a2f0d933b37efe">
+  
+    
+      <div class="view-header">
+      
+    </div>
+      
+      <div class="view-content">
+      <table class="views-table views-view-table cols-0">
+      <tbody>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-30T12:00:00Z" class="datetime">30-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/294.html" hreflang="en">How can growing a startup engineering team slow down production?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-23T12:00:00Z" class="datetime">23-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/261.html" hreflang="en">Introducing Challengeswipe.com</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-10-28T12:00:00Z" class="datetime">28-Oct-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/290.html" hreflang="en">3 Ways for Container based microservices to verify JWT tokens</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-06-01T12:00:00Z" class="datetime">01-Jun-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/280.html" hreflang="en">Building and Testing Caching Object Store</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-05-18T12:00:00Z" class="datetime">18-May-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/279.html" hreflang="en">Adding Caching to my DynamoDB based saas app</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-08T12:00:00Z" class="datetime">08-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/271.html" hreflang="en">How the URL frees your data from documents!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-01T12:00:00Z" class="datetime">01-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/268.html" hreflang="en">How do you keep track of your integrations?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-08-23T12:00:00Z" class="datetime">23-Aug-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/257.html" hreflang="en">How my microservice approach to DynamoDB accidentally beat vendor lock-in!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-07-17T12:00:00Z" class="datetime">17-Jul-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/256.html" hreflang="en">API thinking Vs SOA thinking</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-05-03T12:00:00Z" class="datetime">03-May-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/253.html" hreflang="en">Getting around mixed content errors when using Snaplogic XML Parser</a>          </td>
+              </tr>
+      </tbody>
+</table>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+<nav role="navigation" aria-labelledby="block-rjmleftmenu-menu" id="block-rjmleftmenu" class="block block-menu navigation menu--rjm-left-menu">
+      
+  <h2 id="block-rjmleftmenu-menu">My Rough Content</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-rjmleftmenu"></div>
+      <div class="menu-toggle-target" id="hide-block-rjmleftmenu"></div>
+      <a class="menu-toggle" href="19.html#show-block-rjmleftmenu">Show &mdash; My Rough Content</a>
+      <a class="menu-toggle menu-toggle--hide" href="19.html#hide-block-rjmleftmenu">Hide &mdash; My Rough Content</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../articles/work-notes.html" data-drupal-link-system-path="articles/work-notes">Work Notes</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/quick-reference.html" data-drupal-link-system-path="articles/quick-reference">Quick Reference</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/step-by-step.html" data-drupal-link-system-path="articles/step-by-step">Step by Step</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/useful-list.html" data-drupal-link-system-path="articles/useful-list">Useful List</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/public-article.html" data-drupal-link-system-path="articles/public-article">Public Article</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+            </aside>
+          </div>
+                      </div>
+    </div>
+        <footer class="site-footer">
+      <div class="layout-container">
+                          <div class="site-footer__bottom">
+              <div class="region region-footer-fifth">
+    <div id="block-bartik-powered" class="block block-system block-system-powered-by-block">
+  
+    
+      <div class="content">
+      <span>Powered by <a href="https://www.drupal.org">Drupal</a></span>
+    </div>
+  </div>
+
+  </div>
+
+          </div>
+              </div>
+    </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    
+  </body>
+</html>

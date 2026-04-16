@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://code.metcarob.com/index.php/">
+  <channel>
+    <title>Docker</title>
+    <link>https://code.metcarob.com/index.php/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Docker Notes</title>
+  <link>https://code.metcarob.com/index.php/node/212</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Docker Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-30T12:35:09+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/30/2018 - 13:35&lt;/span&gt;
+</description>
+  <pubDate>Mon, 30 Jul 2018 12:35:09 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">212 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Docker Swarm Notes</title>
+  <link>https://code.metcarob.com/index.php/node/264</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Docker Swarm Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2020-01-16T08:40:42+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Thu, 01/16/2020 - 08:40&lt;/span&gt;
+</description>
+  <pubDate>Thu, 16 Jan 2020 08:40:42 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">264 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Docker Swarm Weave Notes</title>
+  <link>https://code.metcarob.com/index.php/node/305</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Docker Swarm Weave Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2021-05-18T09:42:06+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Tue, 05/18/2021 - 10:42&lt;/span&gt;
+</description>
+  <pubDate>Tue, 18 May 2021 09:42:06 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">305 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Docker Registry Admin notes</title>
+  <link>https://code.metcarob.com/index.php/node/302</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Docker Registry Admin notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2021-03-28T11:16:55+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Sun, 03/28/2021 - 12:16&lt;/span&gt;
+</description>
+  <pubDate>Sun, 28 Mar 2021 11:16:55 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">302 at https://code.metcarob.com</guid>
+    <comments>https://code.metcarob.com/index.php/node/302#comments</comments>
+    </item>
+<item>
+  <title>Easy http echo server</title>
+  <link>https://code.metcarob.com/index.php/node/298</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Easy http echo server&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2021-01-24T17:18:32+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Sun, 01/24/2021 - 17:18&lt;/span&gt;
+</description>
+  <pubDate>Sun, 24 Jan 2021 17:18:32 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">298 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Docker Client Certs</title>
+  <link>https://code.metcarob.com/index.php/node/222</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Docker Client Certs&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-08-22T13:31:52+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 08/22/2018 - 14:31&lt;/span&gt;
+</description>
+  <pubDate>Wed, 22 Aug 2018 13:31:52 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">222 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>A Python Docker image</title>
+  <link>https://code.metcarob.com/index.php/node/250</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;A Python Docker image&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-04-11T14:52:59+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Thu, 04/11/2019 - 15:52&lt;/span&gt;
+</description>
+  <pubDate>Thu, 11 Apr 2019 14:52:59 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">250 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>RabbitMQ Container Notes</title>
+  <link>https://code.metcarob.com/index.php/node/196</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;RabbitMQ Container Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-27T09:46:06+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 07/27/2018 - 10:46&lt;/span&gt;
+</description>
+  <pubDate>Fri, 27 Jul 2018 09:46:06 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">196 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Cluster Hat setup - Part 4 - Docker Registry</title>
+  <link>https://code.metcarob.com/index.php/node/177</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Cluster Hat setup - Part 4 - Docker Registry&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T14:23:25+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 15:23&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 14:23:25 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">177 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Create a quick testing mysql database</title>
+  <link>https://code.metcarob.com/index.php/node/167</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Create a quick testing mysql database&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T09:37:20+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 10:37&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 09:37:20 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">167 at https://code.metcarob.com</guid>
+    </item>
+
+  </channel>
+</rss>

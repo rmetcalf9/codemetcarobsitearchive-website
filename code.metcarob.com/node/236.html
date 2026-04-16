@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://code.metcarob.com/core/misc/favicon.ico" type="image/png" />
+<link rel="canonical" href="236.html" />
+<link rel="shortlink" href="236.html" />
+<link rel="revision" href="236.html" />
+
+    <title>My Python WebApp Container Template | code.metcarob.com</title>
+    <link rel="stylesheet" media="all" href="https://code.metcarob.com/core/assets/vendor/normalize-css/normalize.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/misc/normalize-fixes.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/ajax-progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/align.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/autocomplete-loading.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/fieldgroup.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/container-inline.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/clearfix.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/details.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/hidden.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/item-list.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/js.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/nowrap.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/position-container.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/reset-appearance.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/resize.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/sticky-header.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-counter.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-counters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-general-info.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tabledrag.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tablesort.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tree-child.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/views/views.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../modules/contrib/geshifilter/assets/css/geshifilter.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/base/elements.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/layout.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/action-links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/collapse-processed.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/container-inline.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/details.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/exposed-filters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/icons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/inline-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/more-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabledrag.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tableselect.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tablesort.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/textarea.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/book.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/captions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/comments.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/contextual.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/demo-block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/dropbutton.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-top.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/feed-icon.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/forum.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/header.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/help.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/highlighted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list-group.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/main-content.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node-preview.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/page-title.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/panel.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/primary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-results.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/secondary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/shortcut.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/skip-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/sidebar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-branding.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-footer.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/table.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tablesort-indicator.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/text-formatted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/toolbar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-bottom.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/password-suggestions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui.widget.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/vertical-tabs.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/views.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/buttons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/image-button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../sites/default/files/color/bartik-8954c513/colors.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="print" href="https://code.metcarob.com/core/themes/bartik/css/print.css?qzj0sr" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first path-node page-node-type-blog-post">
+        <a href="236.html#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner">
+      <div class="section layout-container clearfix">
+        
+          <div class="clearfix region region-header">
+    <div id="block-googlesearch" class="block block-block-content block-block-contenta7ef6e2d-b424-48f1-a41c-e403d844ec1d">
+  
+      <h2>Google Search</h2>
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><form action="https://www.google.com/search" method="get" class="search-form">
+  <input type="hidden" name="q" value="site:code.metcarob.com" />
+
+  <input
+    type="search"
+    name="q"
+    placeholder="Search this site..."
+    title="Search this site"
+    size="15"
+    maxlength="128"
+    class="form-search"
+  />
+
+  <input type="submit" value="Search" class="search-form__submit button" />
+</form></div>
+      
+    </div>
+  </div>
+<div id="block-bartik-branding" class="clearfix site-branding block block-system block-system-branding-block">
+  
+    
+        <a href="../index.html" rel="home" class="site-branding__logo">
+      <img src="../sites/default/files/coder_symbol_small.png" alt="Home" />
+    </a>
+        <div class="site-branding__text">
+              <div class="site-branding__name">
+          <a href="../index.html" title="Home" rel="home">code.metcarob.com</a>
+        </div>
+                    <div class="site-branding__slogan">Robert Metcalf's Personal Notebook and Blog Site</div>
+          </div>
+  </div>
+<div id="block-replacementsitebranding" class="block block-block-content block-block-content2044453f-0fb2-421e-9e00-7fde9f4d1bf0">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p align="right">
+<a href="http://www.twitter.com/@metcarob">@metcarob on Twitter</a><br />
+<a href="https://github.com/rmetcalf9">rmetcalf9 on GitHub</a> and <a href="https://gitlab.com/rmetcalf9">GitLab</a><br />
+<a href="https://www.linkedin.com/in/robertjamesmetcalf/">robertjamesmetcalf on LinkedIn</a>
+</p>
+</div>
+      
+    </div>
+  </div>
+
+  </div>
+
+          <div class="region region-primary-menu">
+    
+<nav role="navigation" aria-labelledby="block-bartik-main-menu-menu" id="block-bartik-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-bartik-main-menu-menu">Main navigation</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-bartik-main-menu"></div>
+      <div class="menu-toggle-target" id="hide-block-bartik-main-menu"></div>
+      <a class="menu-toggle" href="236.html#show-block-bartik-main-menu">Show &mdash; Main navigation</a>
+      <a class="menu-toggle menu-toggle--hide" href="236.html#hide-block-bartik-main-menu">Hide &mdash; Main navigation</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../my-blog.html" title="Robert Metcalfs Blog" data-drupal-link-system-path="my-blog">My Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="../all-articles.html" data-drupal-link-system-path="all-articles">All Rough Content</a>
+              </li>
+                <li class="menu-item">
+        <a href="../taxonomy-all-terms.html" data-drupal-link-system-path="taxonomy-all-terms">Taxonomy</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+      </div>
+    </header>
+          <div class="highlighted">
+        <aside class="layout-container section clearfix" role="complementary">
+            <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper layout-container clearfix">
+      <div id="main" class="layout-main clearfix">
+          <div class="region region-breadcrumb">
+    <div id="block-bartik-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+    <ol>
+          <li>
+                  <a href="../index.html">Home</a>
+              </li>
+          <li>
+                  <a href="../node.html">Node</a>
+              </li>
+        </ol>
+  </nav>
+
+    </div>
+  </div>
+
+  </div>
+
+        <main id="content" class="column main-content" role="main">
+          <section class="section">
+            <a id="main-content" tabindex="-1"></a>
+              <div class="region region-content">
+    <div id="block-bartik-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+
+  <h1 class="title page-title"><span class="field field--name-title field--type-string field--label-hidden">My Python WebApp Container Template</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-bartik-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+<article data-history-node-id="236" role="article" about="/node/236" class="node node--type-blog-post node--promoted node--view-mode-full clearfix">
+  <header>
+    
+          
+      </header>
+  <div class="node__content clearfix">
+    
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>I am not an expert at building container images, but I do have some experiences. These ‘experiences’ have led me to build containers in a certain way. There are many practices and approaches I use to make the final container easy to use and robust. There are also different types of container that I aim to build. One type of container I need is one that hosts python (flask) based RESTful services and possibly a static web application. I have created a template to produce one of these and I will describe how I use it to create a new container here.</p>
+<p>Whenever I need a new container I actually build not just the container itself but an entire pipeline from initial creation of the python application, the release process including unit testing, building the container, testing the container and publishing the image to docker hub. I have an initial template of everything required to do this which offers a hello world service.</p>
+<h1>My requirements were</h1>
+<ul>
+<li>Must have version number embeded in container</li>
+<li>Version number should auto increment</li>
+<li>Unit testing for python app</li>
+<li>Built containers need to be tested before being released</li>
+<li>Leverage Docker Hub auto-build function</li>
+<li>Python app must read environment variables settable when starting the container</li>
+<li>Variables must be expandable from files so I can leverage Docker secrets and Docker config features</li>
+<li>Swagger.json must be provided with optional swagger UI embedded</li>
+<li>(Optional) serve the frontend WebApp</li>
+<li>Use nginx in the container because flask webserver is not production certified</li>
+<li>Proper handling of sigterm to prevent pause on stopping containers</li>
+<li>Must be able to live behind a reverse proxy (like Kong) and still feed the client application the correct URL's. (Without relying on  x_forwarded_* headers)</li>
+</ul>
+<p><center><br />
+<img src="../sites/default/files/2018-11/swaggerui_screenshot.png" width="50%"><br><br />
+<i>Container uses Swagger UI to provide a user friendly interface to the RESTful services</i><br />
+</center></p>
+<h1>Steps to using this template to create a new container</h1>
+<p>Note steps are explained in the code formatting and commentary around them in normal text.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Create a github repository for the new container (Add a python .gitignore file)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Copy each file from <a href="https://github.com/rmetcalf9/baseapp_for_restapi_backend_with_swagger/tree/master/exampleProjects/restAPIWithSwagger">https://github.com/rmetcalf9/baseapp_for_restapi_backend_with_swagger/t…</a> into the new repository</div>
+</li>
+</ol>
+</div>
+</div>
+<p>This is going to give a container with a hello world application. More precisely an application that will respond to a RESTful service call with a JSON string – you can make this say hello world if you want but in this case I just return the container version. The release process for the container is documented in RELEASE.md. In the rest of this article I will go through the template in the order required to understand each step in RELEASE.md. By the end if should be possible to understand my method of building the python application and use it to build your own containers.</p>
+<h1>Python Application</h1>
+<p>Python applications need a little bit of boiler plate code in order to work nicely inside containers. For one thing when you issue a stop command on a container the SIGKILL (or SIGTERM) signal is sent to the container. Python apps by default ignore this and continue running. This results in the application not terminating and instead docker killing the container after a timeout. I have some standard code which handles this.</p>
+<p>I won’t go into the full details of the python application (I will leave that to another post) instead I will just go through the important information that relates to the docker container:<br />
+ - Source for App is in /src<br />
+ - Tests are in /test<br />
+ - I have created a library which contains a App class which contains reusable code required to deal with sigint. The app is based on an app class which inherits from this one. The entry point to the python application is app.py which creates an instance of the AppObj class and calls it's run method.<br />
+ - The App takes no parameters – all parameters are supplied as environment variables. This allows applications to be configured with minimal changes to docker run scripts.</p>
+<h1>Python Application Services - Flask, Flask Rest Plus</h1>
+<p>The application uses Flask and Flask rest plus which are standard python libraries.<br />
+Flask is used for the Restful API’s. The application can be hosted behind a reverse proxy so it needs to know the external url. This is because if sometimes gives out http redirect messages and it must redirect the browser to an external url. The environment variables “APIAPP_APIURL”, “APIAPP_APIDOCSURL”, “APIAPP_FRONTENDURL” and “APIAPP_PORT” are used for this.</p>
+<p>Flask rest plus allows us to define models for the rest API’s, generates swagger files and hosts swagger api’s for us. The API’s are hosted at “APIAPP_APIURL” and the swagger ui interface is hosted at “APIDOCSURL”.</p>
+<p>/src/serverInfoAPI.py contains the initial API's. In the template it's just a hello world API but it is designed to be extended. Multiple API's can be registered. The parent class hides away the registration and each api can be registered in the appObj::initOnce function.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Have a look in /src/serverInfoAPI.py and find the &nbsp;text '''Get general information about the dockjob server''' - change this value to include the title of your application</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Unit tests for the Python Application - continuous_test.sh</h1>
+<p>This application uses a python test framework called nose. There is a linux helper script called continuous_test.sh which will run the tests every time a file change is detected.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Run ./continuous_test.sh. You will have to install the python dependencies required for it to work. You should get to the point where you should see 3 tests run in 0.189 seconds (3 tests passed)</div>
+</li>
+</ol>
+</div>
+</div>
+<p>This is a little helper script I use whilst coding – the script won’t terminate you have to use ctrl + c to get out of it. Leave it running and change any file in the ./src directory. You should notice the tests are re-run. Tests are in the ./test directory, and so you can do TDD on this application by leaving this running and editing the files.</p>
+<p>This script shouldn’t need to be run sudo unless changes you make to the python app requires this. (I have chosen a port above 1024 to run the server on otherwise it would need to be run as supervisor.)</p>
+<h1>Running the python app as a developer - run_app_developer.sh</h1>
+<p>As well as running the tests for the app we need a way to run the app itself as a developer and run_app_developer.sh is the script for doing that. A script is required because the app is designed to read environment variables and this script will take care of that for you.<br />
+You do need to set two environment variables on your development machine to run it, EXTURL and EXTPORT. These are the url and port you will enter into a browser to get to your development machine. I recommend using 8098 as the port. For some reason in my setup (possibly because I am using virtual box) using localhost as the url didn’t work. I ended up altering the hosts file on my development machine to point a random domain (somefunnyhostname.com) at 127.0.0.1 and this solved the problem.</p>
+<table>
+<thead>
+<tr>
+<th>Variable Name</th>
+<th>Example Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXTPORT</td>
+<td>8098</td>
+<td>External port typed into the browser to access the API/apidocs/frontend. This may be different than the actual port the application uses if you are hosting the services behind a reverse proxy, or inside a virtual machine.</td>
+</tr>
+<tr>
+<td>EXTURL</td>
+<td><a href="http://somefunnyhostname.com">http://somefunnyhostname.com</a></td>
+<td>The hostname typed into the browser to access the API/apidocs/frontend. This may be http or https. The python framework doesn't have support for https but you can put a reverse proxy in front which does.</td>
+</tr>
+</tbody>
+</table>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Setup the EXTURL and EXTPORT environment variables on your development machine and test they are working.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Inspect run_app_developer.sh. Take note of the lines that set APIAPP_APIURL and APIAPP_APIDOCSURL. You can change the paths these are served on if you like but for the first try I recommend you stick to defaults. Also note the APIAPP_PORT variable. This controls the port the webserver runs on. For simple setups this will match EXTPORT but if you have a reverse proxy or virtual machine it will differ.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Execute ./run_app_developer.sh. You should see &nbsp;Running on <a href="http://0.0.0.0:8098/">http://0.0.0.0:8098/</a> (Press CTRL+C to quit)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">In a browser go to EXTURL:EXTPORT/apidocs (<a href="http://somefunnyhostname.com:5098/apidocs">http://somefunnyhostname.com:5098/apidocs</a>)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">You should see a swagger UI page, note &quot;./run_app_developer.sh-0.0.XX &quot; at the top - this displays the version number and the method being used to run the application.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Expand serverinfo -&gt; GET and execute the service. note it calls the /api endpoint. It should return 200 Success and have a simple payload with the Server version number</div>
+</li>
+</ol>
+</div>
+</div>
+<p>After completing the above steps you have been able to run the application in developer mode and test it out. Along with the previous script to run the unit tests you are now able to develop the python application and add features you require for your particular project.</p>
+<h1>Differences when running app in docker - run_app_docker.sh</h1>
+<p>You should have noticed that when we ran the developer version we got a warning: "WARNING: Do not use the development server in a production environment.". This is because we are using the flask built in http server. The container will use nginx instead and it connects to python using uwsgi. This is more robust.</p>
+<p>This is the first difference between when running the application in developer mode and inside a container. The file run_app_docker.sh implements these differences and sets up the environment differently. Firstly it sets APIAPP_MODE to DOCKER so the application can set itself up to run differently inside the container if required. The python application will not accept any command line parameters and instead reads it's config from environment variables. This is useful because we can add new config options to the application without changing the image - we just need to set the new environment when starting the container. run_app_docker.sh also looks for any variables starting with APIAPP_ and ending with FILE. It then reads the content of the file into an environment variable called APIAPP_*. This allows us to read data from docker config and docker secrets. One use case is for storing passwords securely.</p>
+<p>run_app_docker.sh is the primary process in the container so it also has to forward the sigterm signal to the python application.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Inspect run_app_docker.sh. Note APIAPP_FRONTEND, APIAPP_APIURL, APIAPP_APIDOCSURL, etc. are NOT set here.</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Unlike run_app_developer.sh, run_app_docker.sh does not set most of the environment variables. This is because they are set by the docker itself.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Inspect Dockerfile and note the ENV lines that sets up the environment</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Note the healthcheck curl command at the bottom</div>
+</li>
+</ol>
+</div>
+</div>
+<p>When the image is built default values for the environment variables are set. These can be overridden when running the container. The container also has a health check command set. This will send a get request to the server and make sure it responds. Docker uses this to monitor the state of the container.</p>
+<h1>Creating the docker image - buildAndTag.sh</h1>
+<p>The script dockerBuildAndTag.sh will build the image for you. You must setup two variables to make it work:</p>
+<table>
+<thead>
+<tr>
+<th>Variable Name</th>
+<th>Example Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOCKER_USERNAME</td>
+<td>metcarob</td>
+<td>You username on dockerhub - used for the tag</td>
+</tr>
+<tr>
+<td>DOCKER_IMAGENAME</td>
+<td>myservicecontainer</td>
+<td>Name for the produced image</td>
+</tr>
+</tbody>
+</table>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Open dockerBuildAndTag.sh</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Change the lines to correct values:</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">DOCKER_USERNAME=todoenter</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">DOCKER_IMAGENAME=todoenter</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Run dockerBuildAndTag.sh</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">run docker images and see the newly created image.</div>
+</li>
+</ol>
+</div>
+</div>
+<p>dockerBuildAndTag.sh handles incrementing the version of the image. It will tag the image it creates and will also add a tag to git and push it. This is used later by the Docker Hub auto build.</p>
+<p>Run the following two commands:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">docker create network pythontestingnetwork</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">docker run --network pythontestingnetwork --name mycontainer -p 8098:8098 -e APIAPP_APIURL=&quot;${EXTURL}:${EXTPORT}/api&quot; -e APIAPP_APIDOCSURL=&quot;${EXTURL}:${EXTPORT}/apidocs&quot; -d dockerusername/imagename:latest</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Replace dockerusername/imagename with the values you are using. If you used a port other than 8098 you will have to alter the -p parameter.<br />
+Note: The run command feeds the URL and PORT as environment variables. These are picked up by the application. We can add any other parameters the APP required in the same way.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Use a browser and access /apidocs in the same way as you did when the app was running in developer mode.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Note the difference in the version indicator - you can tell it's running from the container.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">stop the container using docker stop and docker rm commands</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Now you have built the application and embedded it into a versioned container.</p>
+<h1>Testing the container (testContainer folder)</h1>
+<p>Unit tests are great but I have managed to release broken versions of my container despite them all passing. For this reason I have implemented container level tests. These tests rely on the container being started then they call the containers services. I have leveraged nose and python to run these tests although I could have used any tool that can call services.<br />
+The files required are located in ./testContainer. First we are going to build another container image whose sole purpose is to test the image we just created. I normally give this image a name that matches the previous image name but has ‘test’ added to the end.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">cd to the ./testContainer directory</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">docker build . -t dockeruser/imagenametest:latest (Replace docker user with your docker username and imagenametest with the image you just created)</div>
+</li>
+</ol>
+</div>
+</div>
+<p>You should confirm that the image has successfully been built.</p>
+<p>I chose to run container tests in another container to minimize complications with dependencies. It allowed me to skip lots of messing about with virtual env and it is more likely to work on other developers machines. Both containers can be connected to the same docker network to allow them to communicate.<br />
+Applications inside docker containers can talk to each other using the other container name as the host name. This way we can link up the two containers.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Run the main container using the previous step, (docker run command) and make a note of the container name you are using</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Alter ./testContainer/test_main.py and the baseURL to be <a href="http://containername:port">http://containername:port</a>.</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">From the ./testContainer run the following command:</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">docker run --network pythontestingnetwork --mount type=bind,source=$(pwd),target=/ext_volume metcarob/virtualpresencepicturetest:latest nosetests --rednose /ext_volume</div>
+</li>
+</ol>
+</div>
+</div>
+<p>This runs the test container, connects it to the custom network and mounts the test directory as an external directory. It then runs the nosetests command to run the tests. If all is well you should see the tests run successfully. Unlike the main container, the test container terminates after the command is run – because the nosetests command terminates.</p>
+<p>There are a few things to get right in this step, it’s a good idea to get it working and figure out what is going on as it demonstrates a few useful docker features.</p>
+<h1>Using Docker Hub Auto build</h1>
+<p>All the complex parts are behind us, now it is relatively simple to configure Docker hub to automatically build the container. Assuming you are hosting it in a publicly accessible github location.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Go to <a href="https://hub.docker.com">https://hub.docker.com</a> and login</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Create -&gt; Create Automated Build</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">Select github account and the repository, fill in description and press Create</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">I set my build settings up with a single build of type “Tag”. The name and Docker Tag name match exactly the version. You need to set up the Dockerfile location.</div>
+</li>
+</ol>
+</div>
+</div>
+<p>My process to activate the build is documented in RELEASE.md, but basically I go to the build settings page, increment the Name and docker tag names to the version I just committed, press Save changes, then press Trigger. I then go to the Build Details page and watch the build complete.</p>
+<p>Once you have gone through this walk through I recommend inspecting RELEASE.md and change the commands so they correctly reflect the process used to release the application.</p>
+<h1>Next Steps</h1>
+<p>Using this method it is reasonably quick for me to set up new python based REST API projects. Hopefully when I share this post I will gain some feedback in improving the process. I have some ideas for next steps to develop this further:</p>
+<ul>
+<li>Create some blogs about python rest plus and how I have used it in the framework</li>
+<li>Create some blogs about using the container to host a frontend application</li>
+<li>Improve the git workflow – maybe have the docker build automatically trigger</li>
+<li>Add some compose file examples showing the resultant container hosted behind a reverse proxy</li>
+</ul>
+<p>I would love to hear feedback - feel free to dm me on twitter.</p>
+</div>
+      
+  <div class="field field--name-field-published-date field--type-datetime field--label-above">
+    <div class="field__label">Published Date</div>
+              <div class="field__item"><time datetime="2018-11-20T12:00:00Z" class="datetime">20-Nov-18</time>
+</div>
+          </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+  </div>
+
+          </section>
+        </main>
+                  <div id="sidebar-first" class="column sidebar">
+            <aside class="section" role="complementary">
+                <div class="region region-sidebar-first">
+    <div class="views-element-container block block-views block-views-blockrjm-blog-block-1" id="block-views-block-rjm-blog-block-1">
+  
+      <h2><a href="../my-blog.html">Roberts Blog</a></h2>
+    
+      <div class="content">
+      <div><div class="view view-rjm-blog view-id-rjm_blog view-display-id-block_1 js-view-dom-id-9b455a37ebe05ce1d1e7c95afded1fa5c681d45c65ed76eb44a2f0d933b37efe">
+  
+    
+      <div class="view-header">
+      
+    </div>
+      
+      <div class="view-content">
+      <table class="views-table views-view-table cols-0">
+      <tbody>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-30T12:00:00Z" class="datetime">30-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="294.html" hreflang="en">How can growing a startup engineering team slow down production?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-23T12:00:00Z" class="datetime">23-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="261.html" hreflang="en">Introducing Challengeswipe.com</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-10-28T12:00:00Z" class="datetime">28-Oct-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="290.html" hreflang="en">3 Ways for Container based microservices to verify JWT tokens</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-06-01T12:00:00Z" class="datetime">01-Jun-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="280.html" hreflang="en">Building and Testing Caching Object Store</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-05-18T12:00:00Z" class="datetime">18-May-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="279.html" hreflang="en">Adding Caching to my DynamoDB based saas app</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-08T12:00:00Z" class="datetime">08-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="271.html" hreflang="en">How the URL frees your data from documents!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-01T12:00:00Z" class="datetime">01-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="268.html" hreflang="en">How do you keep track of your integrations?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-08-23T12:00:00Z" class="datetime">23-Aug-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="257.html" hreflang="en">How my microservice approach to DynamoDB accidentally beat vendor lock-in!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-07-17T12:00:00Z" class="datetime">17-Jul-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="256.html" hreflang="en">API thinking Vs SOA thinking</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-05-03T12:00:00Z" class="datetime">03-May-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="253.html" hreflang="en">Getting around mixed content errors when using Snaplogic XML Parser</a>          </td>
+              </tr>
+      </tbody>
+</table>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+<nav role="navigation" aria-labelledby="block-rjmleftmenu-menu" id="block-rjmleftmenu" class="block block-menu navigation menu--rjm-left-menu">
+      
+  <h2 id="block-rjmleftmenu-menu">My Rough Content</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-rjmleftmenu"></div>
+      <div class="menu-toggle-target" id="hide-block-rjmleftmenu"></div>
+      <a class="menu-toggle" href="236.html#show-block-rjmleftmenu">Show &mdash; My Rough Content</a>
+      <a class="menu-toggle menu-toggle--hide" href="236.html#hide-block-rjmleftmenu">Hide &mdash; My Rough Content</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../articles/work-notes.html" data-drupal-link-system-path="articles/work-notes">Work Notes</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/quick-reference.html" data-drupal-link-system-path="articles/quick-reference">Quick Reference</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/step-by-step.html" data-drupal-link-system-path="articles/step-by-step">Step by Step</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/useful-list.html" data-drupal-link-system-path="articles/useful-list">Useful List</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/public-article.html" data-drupal-link-system-path="articles/public-article">Public Article</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+            </aside>
+          </div>
+                      </div>
+    </div>
+        <footer class="site-footer">
+      <div class="layout-container">
+                          <div class="site-footer__bottom">
+              <div class="region region-footer-fifth">
+    <div id="block-bartik-powered" class="block block-system block-system-powered-by-block">
+  
+    
+      <div class="content">
+      <span>Powered by <a href="https://www.drupal.org">Drupal</a></span>
+    </div>
+  </div>
+
+  </div>
+
+          </div>
+              </div>
+    </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    
+  </body>
+</html>

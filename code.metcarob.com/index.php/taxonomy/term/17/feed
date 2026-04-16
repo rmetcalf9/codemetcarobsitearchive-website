@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://code.metcarob.com/index.php/">
+  <channel>
+    <title>Java</title>
+    <link>https://code.metcarob.com/index.php/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Java Debugging Maven Test</title>
+  <link>https://code.metcarob.com/index.php/node/306</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java Debugging Maven Test&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2021-07-13T13:14:32+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Tue, 07/13/2021 - 14:14&lt;/span&gt;
+</description>
+  <pubDate>Tue, 13 Jul 2021 13:14:32 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">306 at https://code.metcarob.com</guid>
+    <comments>https://code.metcarob.com/index.php/node/306#comments</comments>
+    </item>
+<item>
+  <title>Spring Notes</title>
+  <link>https://code.metcarob.com/index.php/node/239</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Spring Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-11-28T15:16:50+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 11/28/2018 - 15:16&lt;/span&gt;
+</description>
+  <pubDate>Wed, 28 Nov 2018 15:16:50 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">239 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Running Java jar programs</title>
+  <link>https://code.metcarob.com/index.php/node/161</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Running Java jar programs&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T09:32:45+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 10:32&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 09:32:45 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">161 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>RJMFrameDialog Usage</title>
+  <link>https://code.metcarob.com/index.php/node/160</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;RJMFrameDialog Usage&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T09:31:46+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 10:31&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 09:31:46 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">160 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Java version Info</title>
+  <link>https://code.metcarob.com/index.php/node/159</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java version Info&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T09:31:00+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 10:31&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 09:31:00 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">159 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Bob Diary</title>
+  <link>https://code.metcarob.com/index.php/node/150</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Bob Diary&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T14:05:14+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 15:05&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 14:05:14 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">150 at https://code.metcarob.com</guid>
+    <comments>https://code.metcarob.com/index.php/node/150#comments</comments>
+    </item>
+<item>
+  <title>Java Security Certificates</title>
+  <link>https://code.metcarob.com/index.php/node/131</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java Security Certificates&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T10:19:11+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 11:19&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 10:19:11 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">131 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Java program to abort composites</title>
+  <link>https://code.metcarob.com/index.php/node/116</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java program to abort composites&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T08:30:41+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 09:30&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 08:30:41 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">116 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Java date and time manipulation Notes</title>
+  <link>https://code.metcarob.com/index.php/node/115</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java date and time manipulation Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T08:29:52+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 09:29&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 08:29:52 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">115 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Java Logging</title>
+  <link>https://code.metcarob.com/index.php/node/109</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Java Logging&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T08:24:23+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 09:24&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 08:24:23 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">109 at https://code.metcarob.com</guid>
+    </item>
+
+  </channel>
+</rss>

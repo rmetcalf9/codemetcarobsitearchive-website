@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://code.metcarob.com/core/misc/favicon.ico" type="image/png" />
+<link rel="canonical" href="116.html" />
+<link rel="shortlink" href="116.html" />
+<link rel="revision" href="116.html" />
+
+    <title>Java program to abort composites | code.metcarob.com</title>
+    <link rel="stylesheet" media="all" href="https://code.metcarob.com/core/assets/vendor/normalize-css/normalize.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/misc/normalize-fixes.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/ajax-progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/align.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/autocomplete-loading.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/fieldgroup.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/container-inline.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/clearfix.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/details.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/hidden.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/item-list.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/js.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/nowrap.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/position-container.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/reset-appearance.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/resize.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/sticky-header.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-counter.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-counters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-general-info.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tabledrag.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tablesort.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tree-child.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/views/views.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../modules/contrib/geshifilter/assets/css/geshifilter.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/base/elements.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/layout.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/action-links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/collapse-processed.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/container-inline.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/details.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/exposed-filters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/icons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/inline-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/more-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabledrag.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tableselect.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tablesort.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/textarea.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/book.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/captions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/comments.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/contextual.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/demo-block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/dropbutton.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-top.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/feed-icon.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/forum.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/header.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/help.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/highlighted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list-group.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/main-content.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node-preview.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/page-title.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/panel.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/primary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-results.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/secondary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/shortcut.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/skip-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/sidebar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-branding.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-footer.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/table.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tablesort-indicator.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/text-formatted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/toolbar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-bottom.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/password-suggestions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui.widget.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/vertical-tabs.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/views.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/buttons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/image-button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../sites/default/files/color/bartik-8954c513/colors.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="print" href="https://code.metcarob.com/core/themes/bartik/css/print.css?qzj0sr" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first path-node page-node-type-article">
+        <a href="116.html#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner">
+      <div class="section layout-container clearfix">
+        
+          <div class="clearfix region region-header">
+    <div id="block-googlesearch" class="block block-block-content block-block-contenta7ef6e2d-b424-48f1-a41c-e403d844ec1d">
+  
+      <h2>Google Search</h2>
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><form action="https://www.google.com/search" method="get" class="search-form">
+  <input type="hidden" name="q" value="site:code.metcarob.com" />
+
+  <input
+    type="search"
+    name="q"
+    placeholder="Search this site..."
+    title="Search this site"
+    size="15"
+    maxlength="128"
+    class="form-search"
+  />
+
+  <input type="submit" value="Search" class="search-form__submit button" />
+</form></div>
+      
+    </div>
+  </div>
+<div id="block-bartik-branding" class="clearfix site-branding block block-system block-system-branding-block">
+  
+    
+        <a href="../../index.html" rel="home" class="site-branding__logo">
+      <img src="../../sites/default/files/coder_symbol_small.png" alt="Home" />
+    </a>
+        <div class="site-branding__text">
+              <div class="site-branding__name">
+          <a href="../../index.html" title="Home" rel="home">code.metcarob.com</a>
+        </div>
+                    <div class="site-branding__slogan">Robert Metcalf's Personal Notebook and Blog Site</div>
+          </div>
+  </div>
+<div id="block-replacementsitebranding" class="block block-block-content block-block-content2044453f-0fb2-421e-9e00-7fde9f4d1bf0">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p align="right">
+<a href="http://www.twitter.com/@metcarob">@metcarob on Twitter</a><br />
+<a href="https://github.com/rmetcalf9">rmetcalf9 on GitHub</a> and <a href="https://gitlab.com/rmetcalf9">GitLab</a><br />
+<a href="https://www.linkedin.com/in/robertjamesmetcalf/">robertjamesmetcalf on LinkedIn</a>
+</p>
+</div>
+      
+    </div>
+  </div>
+
+  </div>
+
+          <div class="region region-primary-menu">
+    
+<nav role="navigation" aria-labelledby="block-bartik-main-menu-menu" id="block-bartik-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-bartik-main-menu-menu">Main navigation</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-bartik-main-menu"></div>
+      <div class="menu-toggle-target" id="hide-block-bartik-main-menu"></div>
+      <a class="menu-toggle" href="116.html#show-block-bartik-main-menu">Show &mdash; Main navigation</a>
+      <a class="menu-toggle menu-toggle--hide" href="116.html#hide-block-bartik-main-menu">Hide &mdash; Main navigation</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../my-blog.html" title="Robert Metcalfs Blog" data-drupal-link-system-path="my-blog">My Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../all-articles.html" data-drupal-link-system-path="all-articles">All Rough Content</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../taxonomy-all-terms.html" data-drupal-link-system-path="taxonomy-all-terms">Taxonomy</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+      </div>
+    </header>
+          <div class="highlighted">
+        <aside class="layout-container section clearfix" role="complementary">
+            <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper layout-container clearfix">
+      <div id="main" class="layout-main clearfix">
+          <div class="region region-breadcrumb">
+    <div id="block-bartik-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+    <ol>
+          <li>
+                  <a href="../index.html">Home</a>
+              </li>
+          <li>
+                  <a href="../node.html">Node</a>
+              </li>
+        </ol>
+  </nav>
+
+    </div>
+  </div>
+
+  </div>
+
+        <main id="content" class="column main-content" role="main">
+          <section class="section">
+            <a id="main-content" tabindex="-1"></a>
+              <div class="region region-content">
+    <div id="block-bartik-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+
+  <h1 class="title page-title"><span property="schema:name" class="field field--name-title field--type-string field--label-hidden">Java program to abort composites</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-bartik-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+<article data-history-node-id="116" role="article" about="/index.php/node/116" typeof="schema:Article" class="node node--type-article node--promoted node--view-mode-full clearfix">
+  <header>
+    
+            <span property="schema:name" content="Java program to abort composites" class="rdf-meta hidden"></span>
+  <span property="schema:interactionCount" content="UserComments:0" class="rdf-meta hidden"></span>
+
+          <div class="node__meta">
+        <article typeof="schema:Person" about="/user/1" class="profile">
+  </article>
+
+        <span>
+          Submitted by <span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"><span lang="" about="/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="">code_admin</span></span>
+ on <span property="schema:dateCreated" content="2018-07-23T08:30:41+00:00" class="field field--name-created field--type-created field--label-hidden">Mon, 07/23/2018 - 09:30</span>
+        </span>
+          <span property="schema:dateCreated" content="2018-07-23T08:30:41+00:00" class="rdf-meta hidden"></span>
+
+      </div>
+      </header>
+  <div class="node__content clearfix">
+    
+            <div property="schema:text" class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>The following java program will abort weblogic composites:</p>
+<div class="geshifilter">
+<div class="java geshifilter-java" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">java.util.Hashtable</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">java.util.List</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">java.util.Date</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">java.util.Calendar</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">javax.naming.Context</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.Component</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.ComponentInstance</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.Composite</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.Locator</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.LocatorFactory</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.util.ComponentInstanceFilter</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.util.CompositeInstanceFilter</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.facade.CompositeInstance</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">import</span> <span style="color: #006699;">oracle.soa.management.CompositeDN</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">class</span> abort_running <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">public</span> abort_running<span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">super</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000066; font-weight: bold;">void</span> abortRunningComposite<span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> p_PROVIDER_URL<span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; Locator locator <span style="color: #339933;">=</span> <span style="color: #000066; font-weight: bold;">null</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+hashtable"><span style="color: #003399;">Hashtable</span></a> jndiProps <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+hashtable"><span style="color: #003399;">Hashtable</span></a><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Connection Details to Connect to Server</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Trying to connect to &quot;</span> <span style="color: #339933;">+</span> p_PROVIDER_URL<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; jndiProps.<span style="color: #006633;">put</span><span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+context"><span style="color: #003399;">Context</span></a>.<span style="color: #006633;">PROVIDER_URL</span>, p_PROVIDER_URL<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; jndiProps.<span style="color: #006633;">put</span><span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+context"><span style="color: #003399;">Context</span></a>.<span style="color: #006633;">INITIAL_CONTEXT_FACTORY</span>, &nbsp;<span style="color: #0000ff;">&quot;weblogic.jndi.WLInitialContextFactory&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; jndiProps.<span style="color: #006633;">put</span><span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+context"><span style="color: #003399;">Context</span></a>.<span style="color: #006633;">SECURITY_PRINCIPAL</span>, <span style="color: #0000ff;">&quot;weblogic&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; jndiProps.<span style="color: #006633;">put</span><span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+context"><span style="color: #003399;">Context</span></a>.<span style="color: #006633;">SECURITY_CREDENTIALS</span>, <span style="color: #0000ff;">&quot;weblogic1&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; jndiProps.<span style="color: #006633;">put</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;dedicated.connection&quot;</span>, <span style="color: #0000ff;">&quot;true&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000066; font-weight: bold;">long</span> num_aborted <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000066; font-weight: bold;">long</span> tot_instances <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000066; font-weight: bold;">long</span> num_instance <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000066; font-weight: bold;">long</span> display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">20</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> prefix <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">try</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Connect to SOA Server</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; locator <span style="color: #339933;">=</span> LocatorFactory.<span style="color: #006633;">createLocator</span><span style="color: #009900;">&#40;</span>jndiProps<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Connected to SOA Server.&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; java.<span style="color: #006633;">util</span>.<a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+list"><span style="color: #003399;">List</span></a> compositeDN<span style="color: #339933;">=</span>locator.<span style="color: #006633;">listComposites</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; CompositeInstanceFilter filter <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> CompositeInstanceFilter<span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+date"><span style="color: #003399;">Date</span></a> start <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> java.<span style="color: #006633;">util</span>.<a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+date"><span style="color: #003399;">Date</span></a><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Aug 4 00:00:01 GMT 2015&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+calendar"><span style="color: #003399;">Calendar</span></a> cal <span style="color: #339933;">=</span> <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+calendar"><span style="color: #003399;">Calendar</span></a>.<span style="color: #006633;">getInstance</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span> </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; cal.<span style="color: #006633;">setTime</span><span style="color: #009900;">&#40;</span>start<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; cal.<span style="color: #006633;">add</span><span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+calendar"><span style="color: #003399;">Calendar</span></a>.<span style="color: #006633;">DAY_OF_MONTH</span>, <span style="color: #cc66cc;">1</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span> <span style="color: #666666; font-style: italic;">//delete for one full day</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+date"><span style="color: #003399;">Date</span></a> end <span style="color: #339933;">=</span> cal.<span style="color: #006633;">getTime</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Listing from &quot;</span> <span style="color: #339933;">+</span> start<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Listing to &quot;</span> <span style="color: #339933;">+</span> end<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Set Minimum Creation Time</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; filter.<span style="color: #006633;">setMinCreationDate</span><span style="color: #009900;">&#40;</span>start<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Set Maximum Creation Time</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; filter.<span style="color: #006633;">setMaxCreationDate</span><span style="color: #009900;">&#40;</span>end<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Set for RUNNING State</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; filter.<span style="color: #006633;">setState</span><span style="color: #009900;">&#40;</span><span style="color: #cc66cc;">0</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+composite"><span style="color: #003399;">Composite</span></a> composite<span style="color: #339933;">=</span><span style="color: #000066; font-weight: bold;">null</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+list"><span style="color: #003399;">List</span></a> obInstances<span style="color: #339933;">=</span><span style="color: #000066; font-weight: bold;">null</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//For each of the returned composite</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;There were &quot;</span> <span style="color: #339933;">+</span> compositeDN.<span style="color: #006633;">size</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; composites returned&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">for</span> <span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+object"><span style="color: #003399;">Object</span></a> RJMOBJ <span style="color: #339933;">:</span> compositeDN<span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; oracle.<span style="color: #006633;">soa</span>.<span style="color: #006633;">management</span>.<span style="color: #006633;">CompositeDN</span> compositeDN1 <span style="color: #339933;">=</span> <span style="color: #009900;">&#40;</span>oracle.<span style="color: #006633;">soa</span>.<span style="color: #006633;">management</span>.<span style="color: #006633;">CompositeDN</span><span style="color: #009900;">&#41;</span> RJMOBJ<span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; composite <span style="color: #339933;">=</span> locator.<span style="color: #006633;">lookupComposite</span><span style="color: #009900;">&#40;</span>compositeDN1<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//System.out.println(&quot;Outer Loop&quot;);</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Get composite instances by filter</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; obInstances <span style="color: #339933;">=</span> composite.<span style="color: #006633;">getInstances</span><span style="color: #009900;">&#40;</span>filter<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//for each of the returned composite instances</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; tot_instances <span style="color: #339933;">=</span> obInstances.<span style="color: #006633;">size</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">20</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>tot_instances<span style="color: #339933;">&lt;</span><span style="color: #cc66cc;">10000</span><span style="color: #009900;">&#41;</span> display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">20</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>tot_instances<span style="color: #339933;">&lt;</span><span style="color: #cc66cc;">5000</span><span style="color: #009900;">&#41;</span> display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">10</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>tot_instances<span style="color: #339933;">&lt;</span><span style="color: #cc66cc;">1000</span><span style="color: #009900;">&#41;</span> display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">5</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>tot_instances<span style="color: #339933;">&lt;</span><span style="color: #cc66cc;">100</span><span style="color: #009900;">&#41;</span> display_interval <span style="color: #339933;">=</span> <span style="color: #cc66cc;">1</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>tot_instances<span style="color: #339933;">&gt;</span><span style="color: #cc66cc;">0</span><span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot; &nbsp;&quot;</span> <span style="color: #339933;">+</span> compositeDN1.<span style="color: #006633;">getCompositeName</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; has &quot;</span> <span style="color: #339933;">+</span> obInstances.<span style="color: #006633;">size</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; instances&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Displaying every &quot;</span> <span style="color: #339933;">+</span> display_interval<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; num_instance <span style="color: #339933;">=</span> <span style="color: #cc66cc;">0</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">for</span> <span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+object"><span style="color: #003399;">Object</span></a> RJMOBJ2 <span style="color: #339933;">:</span> obInstances<span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; num_instance<span style="color: #339933;">++;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; oracle.<span style="color: #006633;">soa</span>.<span style="color: #006633;">management</span>.<span style="color: #006633;">facade</span>.<span style="color: #006633;">CompositeInstance</span> instance <span style="color: #339933;">=</span> <span style="color: #009900;">&#40;</span>oracle.<span style="color: #006633;">soa</span>.<span style="color: #006633;">management</span>.<span style="color: #006633;">facade</span>.<span style="color: #006633;">CompositeInstance</span><span style="color: #009900;">&#41;</span> RJMOBJ2<span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span><span style="color: #009900;">&#40;</span>num_instance <span style="color: #339933;">%</span> display_interval<span style="color: #009900;">&#41;</span><span style="color: #339933;">==</span><span style="color: #cc66cc;">0</span><span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; prefix <span style="color: #339933;">=</span> compositeDN1.<span style="color: #006633;">getCompositeName</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot;(&quot;</span> <span style="color: #339933;">+</span> num_instance <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot;/&quot;</span> <span style="color: #339933;">+</span> tot_instances <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot;)&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span>prefix <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; DN: &quot;</span> <span style="color: #339933;">+</span> instance.<span style="color: #006633;">getCompositeDN</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; Instance: &quot;</span> <span style="color: #339933;">+</span> instance.<span style="color: #006633;">getId</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; creation-date: &quot;</span> <span style="color: #339933;">+</span> instance.<span style="color: #006633;">getCreationDate</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot; state (&quot;</span> <span style="color: #339933;">+</span> instance.<span style="color: #006633;">getState</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span> <span style="color: #339933;">+</span> <span style="color: #0000ff;">&quot;): &quot;</span> <span style="color: #339933;">+</span> getStateAsString<span style="color: #009900;">&#40;</span>instance.<span style="color: #006633;">getState</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #009900;">&#41;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Set up a component filter</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ComponentInstanceFilter cInstanceFilter <span style="color: #339933;">=</span> <span style="color: #000000; font-weight: bold;">new</span> ComponentInstanceFilter<span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Get child component instances</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+list"><span style="color: #003399;">List</span></a> childComponentInstances <span style="color: #339933;">=</span> instance.<span style="color: #006633;">getChildComponentInstances</span><span style="color: #009900;">&#40;</span>cInstanceFilter<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//For each child component instance</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">/*for (Object RJMOBJ3 : childComponentInstances) {</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #666666; font-style: italic;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; oracle.soa.management.facade.ComponentInstance cInstance = (oracle.soa.management.facade.ComponentInstance) RJMOBJ3;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #666666; font-style: italic;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; System.out.println(prefix + &quot; &nbsp;-&gt; componentinstance: &quot; + cInstance.getComponentName() + &quot; type: &quot; + cInstance.getServiceEngine().getEngineType() + &quot; state: &quot; +getStateAsString(cInstance.getState()));</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #666666; font-style: italic;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; System.out.println(prefix + &quot; &nbsp;State: &quot;+cInstance.getNormalizedStateAsString());</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #666666; font-style: italic;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }*/</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; instance.<span style="color: #006633;">abort</span><span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; num_aborted<span style="color: #339933;">++;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; obInstances<span style="color: #339933;">=</span><span style="color: #000066; font-weight: bold;">null</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span> <span style="color: #666666; font-style: italic;">//for</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span> <span style="color: #000000; font-weight: bold;">catch</span> <span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+exception"><span style="color: #003399;">Exception</span></a> e<span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Exception in API &quot;</span> <span style="color: #339933;">+</span> e<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Number aborder = &quot;</span> <span style="color: #339933;">+</span> num_aborted<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">private</span> <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> getStateAsString<span style="color: #009900;">&#40;</span><span style="color: #000066; font-weight: bold;">int</span> state<span style="color: #009900;">&#41;</span><span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #666666; font-style: italic;">//Note that this is dependent on whether the composite state is captured or not</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>state <span style="color: #339933;">==</span> CompositeInstance.<span style="color: #006633;">STATE_COMPLETED_SUCCESSFULLY</span><span style="color: #009900;">&#41;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;success&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>state <span style="color: #339933;">==</span> CompositeInstance.<span style="color: #006633;">STATE_FAULTED</span><span style="color: #009900;">&#41;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;faulted&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>state <span style="color: #339933;">==</span> CompositeInstance.<span style="color: #006633;">STATE_RECOVERY_REQUIRED</span><span style="color: #009900;">&#41;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;recovery required&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>state <span style="color: #339933;">==</span> CompositeInstance.<span style="color: #006633;">STATE_RUNNING</span><span style="color: #009900;">&#41;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;running&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">else</span> <span style="color: #000000; font-weight: bold;">if</span> <span style="color: #009900;">&#40;</span>state <span style="color: #339933;">==</span> CompositeInstance.<span style="color: #006633;">STATE_STALE</span><span style="color: #009900;">&#41;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;stale&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">else</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">return</span> <span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;unknown&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #000000; font-weight: bold;">public</span> <span style="color: #000000; font-weight: bold;">static</span> <span style="color: #000066; font-weight: bold;">void</span> main<span style="color: #009900;">&#40;</span><a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a><span style="color: #009900;">&#91;</span><span style="color: #009900;">&#93;</span> args<span style="color: #009900;">&#41;</span> <span style="color: #009900;">&#123;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;Start abort_running&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> PROVIDER_URL_ADMIN <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> PROVIDER_URL_SOA1 <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+string"><span style="color: #003399;">String</span></a> PROVIDER_URL_SOA2 <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; PROVIDER_URL_ADMIN <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;t3://devsoavip1.ad.ic.ac.uk:7001/soa-infra&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; PROVIDER_URL_SOA1 <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;t3://devsoavip2.ad.ic.ac.uk:8001/soa-infra&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; PROVIDER_URL_SOA2 <span style="color: #339933;">=</span> <span style="color: #0000ff;">&quot;t3://devsoavip3.ad.ic.ac.uk:8001/soa-infra&quot;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; abort_running &nbsp;abortcomposite<span style="color: #339933;">=</span><span style="color: #000000; font-weight: bold;">new</span> abort_running<span style="color: #009900;">&#40;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; abortcomposite.<span style="color: #006633;">abortRunningComposite</span><span style="color: #009900;">&#40;</span>PROVIDER_URL_SOA1<span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="http://www.google.com/search?hl=en&amp;q=allinurl%3Adocs.oracle.com+javase+docs+api+system"><span style="color: #003399;">System</span></a>.<span style="color: #006633;">out</span>.<span style="color: #006633;">println</span><span style="color: #009900;">&#40;</span><span style="color: #0000ff;">&quot;End abort_running&quot;</span><span style="color: #009900;">&#41;</span><span style="color: #339933;">;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #009900;">&#125;</span></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal"><span style="color: #009900;">&#125;</span></div>
+</li>
+</ol>
+</div>
+</div>
+<p>Sql to watch abort process (Run as DSVSOAINFRA)</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">select </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; trunc(created_time), count('x'), min(created_time), max(created_time)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">from composite_instance</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">where state=0</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">--and trunc(created_time) = trunc(to_date('05-AUG-2015','DD-MON-YYYY'))</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">group by trunc(created_time)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">order by trunc(created_time)</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">;</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+      <div class="field field--name-field-tags field--type-entity-reference field--label-above clearfix">
+      <h3 class="field__label">Tags</h3>
+    <ul class="links field__items">
+          <li><a href="../taxonomy/term/17.html" property="schema:about" hreflang="en">Java</a></li>
+          <li><a href="../taxonomy/term/14.html" property="schema:about" hreflang="en">Oracle SOA Suite</a></li>
+      </ul>
+</div>
+<section rel="schema:comment" class="field field--name-comment field--type-comment field--label-above comment-wrapper">
+  
+  
+
+  
+</section>
+
+  <div class="field field--name-field-rjm-article-type field--type-list-string field--label-above">
+    <div class="field__label">RJM Article Type</div>
+              <div class="field__item">Work Notes</div>
+          </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+  </div>
+
+          </section>
+        </main>
+                  <div id="sidebar-first" class="column sidebar">
+            <aside class="section" role="complementary">
+                <div class="region region-sidebar-first">
+    <div class="views-element-container block block-views block-views-blockrjm-blog-block-1" id="block-views-block-rjm-blog-block-1">
+  
+      <h2><a href="../../my-blog.html">Roberts Blog</a></h2>
+    
+      <div class="content">
+      <div><div class="view view-rjm-blog view-id-rjm_blog view-display-id-block_1 js-view-dom-id-9b455a37ebe05ce1d1e7c95afded1fa5c681d45c65ed76eb44a2f0d933b37efe">
+  
+    
+      <div class="view-header">
+      
+    </div>
+      
+      <div class="view-content">
+      <table class="views-table views-view-table cols-0">
+      <tbody>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-30T12:00:00Z" class="datetime">30-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/294.html" hreflang="en">How can growing a startup engineering team slow down production?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-23T12:00:00Z" class="datetime">23-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/261.html" hreflang="en">Introducing Challengeswipe.com</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-10-28T12:00:00Z" class="datetime">28-Oct-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/290.html" hreflang="en">3 Ways for Container based microservices to verify JWT tokens</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-06-01T12:00:00Z" class="datetime">01-Jun-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/280.html" hreflang="en">Building and Testing Caching Object Store</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-05-18T12:00:00Z" class="datetime">18-May-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/279.html" hreflang="en">Adding Caching to my DynamoDB based saas app</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-08T12:00:00Z" class="datetime">08-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/271.html" hreflang="en">How the URL frees your data from documents!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-01T12:00:00Z" class="datetime">01-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/268.html" hreflang="en">How do you keep track of your integrations?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-08-23T12:00:00Z" class="datetime">23-Aug-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/257.html" hreflang="en">How my microservice approach to DynamoDB accidentally beat vendor lock-in!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-07-17T12:00:00Z" class="datetime">17-Jul-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/256.html" hreflang="en">API thinking Vs SOA thinking</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-05-03T12:00:00Z" class="datetime">03-May-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/253.html" hreflang="en">Getting around mixed content errors when using Snaplogic XML Parser</a>          </td>
+              </tr>
+      </tbody>
+</table>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+<nav role="navigation" aria-labelledby="block-rjmleftmenu-menu" id="block-rjmleftmenu" class="block block-menu navigation menu--rjm-left-menu">
+      
+  <h2 id="block-rjmleftmenu-menu">My Rough Content</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-rjmleftmenu"></div>
+      <div class="menu-toggle-target" id="hide-block-rjmleftmenu"></div>
+      <a class="menu-toggle" href="116.html#show-block-rjmleftmenu">Show &mdash; My Rough Content</a>
+      <a class="menu-toggle menu-toggle--hide" href="116.html#hide-block-rjmleftmenu">Hide &mdash; My Rough Content</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../articles/work-notes.html" data-drupal-link-system-path="articles/work-notes">Work Notes</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/quick-reference.html" data-drupal-link-system-path="articles/quick-reference">Quick Reference</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/step-by-step.html" data-drupal-link-system-path="articles/step-by-step">Step by Step</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/useful-list.html" data-drupal-link-system-path="articles/useful-list">Useful List</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/public-article.html" data-drupal-link-system-path="articles/public-article">Public Article</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+            </aside>
+          </div>
+                      </div>
+    </div>
+        <footer class="site-footer">
+      <div class="layout-container">
+                          <div class="site-footer__bottom">
+              <div class="region region-footer-fifth">
+    <div id="block-bartik-powered" class="block block-system block-system-powered-by-block">
+  
+    
+      <div class="content">
+      <span>Powered by <a href="https://www.drupal.org">Drupal</a></span>
+    </div>
+  </div>
+
+  </div>
+
+          </div>
+              </div>
+    </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    
+  </body>
+</html>

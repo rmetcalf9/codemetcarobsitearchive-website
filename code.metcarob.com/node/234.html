@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://code.metcarob.com/core/misc/favicon.ico" type="image/png" />
+<link rel="canonical" href="234.html" />
+<link rel="shortlink" href="234.html" />
+<link rel="revision" href="234.html" />
+
+    <title>My first Arduino Sketch | code.metcarob.com</title>
+    <link rel="stylesheet" media="all" href="https://code.metcarob.com/core/assets/vendor/normalize-css/normalize.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/misc/normalize-fixes.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/ajax-progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/align.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/autocomplete-loading.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/fieldgroup.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/container-inline.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/clearfix.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/details.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/hidden.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/item-list.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/js.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/nowrap.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/position-container.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/reset-appearance.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/resize.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/sticky-header.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-counter.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-counters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-general-info.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tabledrag.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tablesort.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tree-child.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/views/views.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../modules/contrib/geshifilter/assets/css/geshifilter.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/base/elements.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/layout.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/action-links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/collapse-processed.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/container-inline.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/details.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/exposed-filters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/icons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/inline-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/more-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabledrag.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tableselect.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tablesort.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/textarea.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/book.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/captions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/comments.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/contextual.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/demo-block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/dropbutton.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-top.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/feed-icon.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/forum.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/header.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/help.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/highlighted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list-group.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/main-content.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node-preview.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/page-title.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/panel.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/primary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-results.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/secondary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/shortcut.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/skip-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/sidebar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-branding.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-footer.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/table.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tablesort-indicator.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/text-formatted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/toolbar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-bottom.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/password-suggestions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui.widget.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/vertical-tabs.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/views.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/buttons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/image-button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../sites/default/files/color/bartik-8954c513/colors.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="print" href="https://code.metcarob.com/core/themes/bartik/css/print.css?qzj0sr" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first path-node page-node-type-blog-post">
+        <a href="234.html#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner">
+      <div class="section layout-container clearfix">
+        
+          <div class="clearfix region region-header">
+    <div id="block-googlesearch" class="block block-block-content block-block-contenta7ef6e2d-b424-48f1-a41c-e403d844ec1d">
+  
+      <h2>Google Search</h2>
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><form action="https://www.google.com/search" method="get" class="search-form">
+  <input type="hidden" name="q" value="site:code.metcarob.com" />
+
+  <input
+    type="search"
+    name="q"
+    placeholder="Search this site..."
+    title="Search this site"
+    size="15"
+    maxlength="128"
+    class="form-search"
+  />
+
+  <input type="submit" value="Search" class="search-form__submit button" />
+</form></div>
+      
+    </div>
+  </div>
+<div id="block-bartik-branding" class="clearfix site-branding block block-system block-system-branding-block">
+  
+    
+        <a href="../index.html" rel="home" class="site-branding__logo">
+      <img src="../sites/default/files/coder_symbol_small.png" alt="Home" />
+    </a>
+        <div class="site-branding__text">
+              <div class="site-branding__name">
+          <a href="../index.html" title="Home" rel="home">code.metcarob.com</a>
+        </div>
+                    <div class="site-branding__slogan">Robert Metcalf's Personal Notebook and Blog Site</div>
+          </div>
+  </div>
+<div id="block-replacementsitebranding" class="block block-block-content block-block-content2044453f-0fb2-421e-9e00-7fde9f4d1bf0">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p align="right">
+<a href="http://www.twitter.com/@metcarob">@metcarob on Twitter</a><br />
+<a href="https://github.com/rmetcalf9">rmetcalf9 on GitHub</a> and <a href="https://gitlab.com/rmetcalf9">GitLab</a><br />
+<a href="https://www.linkedin.com/in/robertjamesmetcalf/">robertjamesmetcalf on LinkedIn</a>
+</p>
+</div>
+      
+    </div>
+  </div>
+
+  </div>
+
+          <div class="region region-primary-menu">
+    
+<nav role="navigation" aria-labelledby="block-bartik-main-menu-menu" id="block-bartik-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-bartik-main-menu-menu">Main navigation</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-bartik-main-menu"></div>
+      <div class="menu-toggle-target" id="hide-block-bartik-main-menu"></div>
+      <a class="menu-toggle" href="234.html#show-block-bartik-main-menu">Show &mdash; Main navigation</a>
+      <a class="menu-toggle menu-toggle--hide" href="234.html#hide-block-bartik-main-menu">Hide &mdash; Main navigation</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../my-blog.html" title="Robert Metcalfs Blog" data-drupal-link-system-path="my-blog">My Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="../all-articles.html" data-drupal-link-system-path="all-articles">All Rough Content</a>
+              </li>
+                <li class="menu-item">
+        <a href="../taxonomy-all-terms.html" data-drupal-link-system-path="taxonomy-all-terms">Taxonomy</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+      </div>
+    </header>
+          <div class="highlighted">
+        <aside class="layout-container section clearfix" role="complementary">
+            <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper layout-container clearfix">
+      <div id="main" class="layout-main clearfix">
+          <div class="region region-breadcrumb">
+    <div id="block-bartik-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+    <ol>
+          <li>
+                  <a href="../index.html">Home</a>
+              </li>
+          <li>
+                  <a href="../node.html">Node</a>
+              </li>
+        </ol>
+  </nav>
+
+    </div>
+  </div>
+
+  </div>
+
+        <main id="content" class="column main-content" role="main">
+          <section class="section">
+            <a id="main-content" tabindex="-1"></a>
+              <div class="region region-content">
+    <div id="block-bartik-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+
+  <h1 class="title page-title"><span class="field field--name-title field--type-string field--label-hidden">My first Arduino Sketch</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-bartik-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+<article data-history-node-id="234" role="article" about="/node/234" class="node node--type-blog-post node--promoted node--view-mode-full clearfix">
+  <header>
+    
+          
+      </header>
+  <div class="node__content clearfix">
+    
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>A while ago I read an article about the <a href="https://www.adafruit.com/product/2821">Adafruit Feather HUZZAH with ESP8266</a> in Hackerspace magazine. I had to buy one to play with! It’s been on a shelf for a month and finally it’s time for me to get it out and get it working! I had to program it using the Arduino IDE and I haven’t done C or C++ in years so it’s going to be a nice challenge.</p>
+<p><img src="../sites/default/files/2018-11/flyout_wide3.png"></p>
+<p>I already have a Raspberry PI Zero setup with a PIR sensor and a Unicorn hat. This acts as a night light – giving me a nice red glow to see my way to the loo when I get up at night. It also acts as an alarm clock gently waking me up each morning, then flashing madly if it is ignored! As you would expect from any integration professional it’s controllable by REST based services and the alarm set off with cron!</p>
+<p>(Tweet with pic of the nightlight when I first put it up <a href="https://twitter.com/metcarob/status/902607076203134978">https://twitter.com/metcarob/status/902607076203134978</a> )</p>
+<p>When I read about the HUZZAH I thought that it would make a good flyout light for this system. It has a wifi chip and can be battery powered. This way I can make it into a hallway night light controlled by my main Raspberry Pi Zero based light server.</p>
+<p>Most people use online services like IFTTT for this kind of thing but I don’t want my setup to be reliant on internet service being up so instead I will make them talk directly to each other. Despite that they are both on my home wifi I am going to be using HTTPS so I can learn how it is setupe. These days everything should be secure and it will give me an added benefit of learning how HTTPS works in IOT type devices.</p>
+<p>I don't make these projects easy for myself - features I need:<br />
+ - It has to make HTTPS requests (To tell my light.lan server what it's IP address is.)<br />
+ - It has to accept HTTPS requests (So my light.lan server can tell it to turn on and off)<br />
+ - It has to have a timer<br />
+ - It has to drive a ring of NeoPixels</p>
+<p>(Stretch goals for the future will involve making it run on a battery, this will mean learning about the processor's sleep modes and power optimizing my code.</p>
+<p>My code for the sketch is here: <a href="https://gitlab.com/rmetcalf9/python_rest_pi_light/tree/master/flyouts/huzzahFeatherWiFi_neolight/main_sketch">https://gitlab.com/rmetcalf9/python_rest_pi_light/tree/master/flyouts/h…</a></p>
+<p>I started with the WiFi HTTPS server example and tweaked it from there to a working example. The rest of this article consists of the most interesting/challenging tweaks.<br />
+(Example I used <a href="https://github.com/esp8266/Arduino/blob/e954022b94e28e2039b4aac31097035333499963/libraries/ESP8266WebServer/examples/HelloServerSecure/HelloServerSecure.ino">https://github.com/esp8266/Arduino/blob/e954022b94e28e2039b4aac31097035…</a> )</p>
+<h1>Keeping secrets out of git</h1>
+<p>This wasn't obvious at first - to me at least. When you use the save as dialog in the Arduino IDE it will create a folder for your sketch. You can place other files in this directory. .h files can be included. So I took the sample SecureWiFI server and created a Secrets.h file and moved the WIFI credentials and certificate and key into that file. (Secret.h can then be in .gitignore)</p>
+<p>It has to be included with quotes rather than chevrons otherwise the file isn't found:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">#include &lt;Secrets.h&gt; //won't work</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">#include &quot;Secrets.h&quot; //works</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Making HTTPS Post requests</h1>
+<p>This was reasonably easy in the end. In order to correctly follow HTTPSRedirects I had to include HTTPSRedirect.h and HTTPSRedirect.cpp from <a href="https://github.com/rgrokett/ESP8266_PIR/tree/master/ESP8266_PIR">https://github.com/rgrokett/ESP8266_PIR/tree/master/ESP8266_PIR</a>.</p>
+<p>Verfying the certificate meant capturing the cert's fingerprint and storing it in my secrets.h file:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">openssl s_client -servername maker.ifttt.com -connect maker.ifttt.com:443 | openssl x509 -fingerprint -noout</div>
+</li>
+</ol>
+</div>
+</div>
+<p>I found my python server I was making the requests to crashed after a number of requests. I think this was because I didn't have the client.flush and client.stop commands but I am not completely sure. Finally I am building the HTTP requests manually myself; in my use case I do not need to interpret the response but in future I plan to investigate further and see if I can get an example using a http library working. I decided not to here because my sketch is also a HTTPS server and used different libraries and I wasn't sure if they conflicted.</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; HTTPSRedirect client(light_server_port);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; if (!client.connect(light_server_host, light_server_port)) {</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; Serial.println(&quot;connection failed&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; return;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; }</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; Serial.println(&quot;Connection established&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; if (!client.verify(light_server_SHA1Fingerprint, light_server_host)) {</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; Serial.println(&quot;certificate doesn't match. will not send message.&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; return;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; } </div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; String postData = &quot;{&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;\&quot;secret\&quot;:\&quot;&quot;; postData += SECRET_LIGHTSERVER_SECRET; postData += &quot;\&quot;,&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;\&quot;externalSystemID\&quot;: \&quot;HUZZAHFlyout001\&quot;,&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;\&quot;externalID\&quot;: \&quot;001\&quot;,&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;\&quot;notificationName\&quot;: \&quot;lightChange\&quot;,&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;\&quot;targetGETURL\&quot;: \&quot;https://&quot;; postData += WiFi.localIP().toString(); postData += &quot;/lightchange\&quot;&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; postData += &quot;}&quot;;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.print(&quot;POST &quot;); client.print(light_server_notifier_url); client.println(&quot; HTTP/1.1&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.print(&quot;Host: &quot;); client.println(light_server_host);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.println(&quot;Cache-Control: no-cache&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.println(&quot;Content-Type: application/json&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.print(&quot;Content-Length: &quot;); client.println(postData.length());</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.println();</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.println(postData);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; Serial.println(&quot;Read response&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; while (client.connected())</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; {</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; if ( client.available() )</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; {</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; char str=client.read();</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp;Serial.print(str);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; } &nbsp; &nbsp; &nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; }</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; Serial.println(&quot;&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; Serial.println(&quot;End of response&quot;);</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.flush();</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; client.stop();</div>
+</li>
+</ol>
+</div>
+</div>
+<p>I did not have to call my webserver with this project but my next project will. This gives an interesting problem since my web server is secured by lets encrypt and the HTTPS certificates will expire every 90 days. I don’t want to re-flash the devices with new fingerprints. I am going to have to look into this further.</p>
+<h1>Making a HTTPS server</h1>
+<p>HTTPS in general gives interesting problems to Arduino devices. I want to make a device once and leave it in place for years, handling certificate expire is going to be tricky. In this project I have created my own certificate authority and issue my own certificates so I can set an expiry a long time in the future, I just need to get the light server (which is on a Raspberry Pi) to trust my own CA which shouldn’t be difficult.<br />
+In order to get the HTTPS server example working I had to supply a cert and a private key as a string of bytes. I have put these in my Secret.h file. Instructions on how to do this are in the standard example.</p>
+<h1>Timer based activation</h1>
+<p>I found a good reference on timer based activation here - <a href="https://www.forward.com.au/pfod/ArduinoProgramming/TimingDelaysInArduino.html">https://www.forward.com.au/pfod/ArduinoProgramming/TimingDelaysInArduin…</a></p>
+<p>Having an event run on a timer poses even more interesting questions. The device should stay on for a long time, what happens when the hardware timer wraps around from the maximum value back to zero? Arduino’s don’t have real time clocks but they are able to give you the number of seconds since power up. I think this is because the hardware clock is based on the frequency of the CPU but I am not sure of this. The millis() function gives values in milliseconds. I don’t have to know time in any greater detail than that for this project.</p>
+<h1>Useful links</h1>
+<p>Arduino libries come with samples. These are accessible in the Arduino IDE but it is helpful to know where they come from on github:<br />
+<a href="https://github.com/esp8266/Arduino/tree/e954022b94e28e2039b4aac31097035333499963/libraries">https://github.com/esp8266/Arduino/tree/e954022b94e28e2039b4aac31097035…</a></p>
+<h1>Summary</h1>
+<p>There were way more interesting questions involved in this project than I thought there would be. Even basic things like timing, HTTPS, and storing passwords required some research and digging in to. A lot of the solutions I have are ok for this project but I will have to delve into them more in future.</p>
+<p>Power management might be a big issue. The WiFi doesn’t have to be on and connected all the time, plus there are even possibilities of having external wake up boards (I don’t know the exact term for these) which turn on your device on a button press.<br />
+I have a second project already lined up and I am ordering more HUZZAH feathers!</p>
+</div>
+      
+  <div class="field field--name-field-published-date field--type-datetime field--label-above">
+    <div class="field__label">Published Date</div>
+              <div class="field__item"><time datetime="2018-11-17T12:00:00Z" class="datetime">17-Nov-18</time>
+</div>
+          </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+  </div>
+
+          </section>
+        </main>
+                  <div id="sidebar-first" class="column sidebar">
+            <aside class="section" role="complementary">
+                <div class="region region-sidebar-first">
+    <div class="views-element-container block block-views block-views-blockrjm-blog-block-1" id="block-views-block-rjm-blog-block-1">
+  
+      <h2><a href="../my-blog.html">Roberts Blog</a></h2>
+    
+      <div class="content">
+      <div><div class="view view-rjm-blog view-id-rjm_blog view-display-id-block_1 js-view-dom-id-9b455a37ebe05ce1d1e7c95afded1fa5c681d45c65ed76eb44a2f0d933b37efe">
+  
+    
+      <div class="view-header">
+      
+    </div>
+      
+      <div class="view-content">
+      <table class="views-table views-view-table cols-0">
+      <tbody>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-30T12:00:00Z" class="datetime">30-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="294.html" hreflang="en">How can growing a startup engineering team slow down production?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-23T12:00:00Z" class="datetime">23-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="261.html" hreflang="en">Introducing Challengeswipe.com</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-10-28T12:00:00Z" class="datetime">28-Oct-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="290.html" hreflang="en">3 Ways for Container based microservices to verify JWT tokens</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-06-01T12:00:00Z" class="datetime">01-Jun-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="280.html" hreflang="en">Building and Testing Caching Object Store</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-05-18T12:00:00Z" class="datetime">18-May-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="279.html" hreflang="en">Adding Caching to my DynamoDB based saas app</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-08T12:00:00Z" class="datetime">08-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="271.html" hreflang="en">How the URL frees your data from documents!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-01T12:00:00Z" class="datetime">01-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="268.html" hreflang="en">How do you keep track of your integrations?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-08-23T12:00:00Z" class="datetime">23-Aug-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="257.html" hreflang="en">How my microservice approach to DynamoDB accidentally beat vendor lock-in!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-07-17T12:00:00Z" class="datetime">17-Jul-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="256.html" hreflang="en">API thinking Vs SOA thinking</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-05-03T12:00:00Z" class="datetime">03-May-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="253.html" hreflang="en">Getting around mixed content errors when using Snaplogic XML Parser</a>          </td>
+              </tr>
+      </tbody>
+</table>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+<nav role="navigation" aria-labelledby="block-rjmleftmenu-menu" id="block-rjmleftmenu" class="block block-menu navigation menu--rjm-left-menu">
+      
+  <h2 id="block-rjmleftmenu-menu">My Rough Content</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-rjmleftmenu"></div>
+      <div class="menu-toggle-target" id="hide-block-rjmleftmenu"></div>
+      <a class="menu-toggle" href="234.html#show-block-rjmleftmenu">Show &mdash; My Rough Content</a>
+      <a class="menu-toggle menu-toggle--hide" href="234.html#hide-block-rjmleftmenu">Hide &mdash; My Rough Content</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../articles/work-notes.html" data-drupal-link-system-path="articles/work-notes">Work Notes</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/quick-reference.html" data-drupal-link-system-path="articles/quick-reference">Quick Reference</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/step-by-step.html" data-drupal-link-system-path="articles/step-by-step">Step by Step</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/useful-list.html" data-drupal-link-system-path="articles/useful-list">Useful List</a>
+              </li>
+                <li class="menu-item">
+        <a href="../articles/public-article.html" data-drupal-link-system-path="articles/public-article">Public Article</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+            </aside>
+          </div>
+                      </div>
+    </div>
+        <footer class="site-footer">
+      <div class="layout-container">
+                          <div class="site-footer__bottom">
+              <div class="region region-footer-fifth">
+    <div id="block-bartik-powered" class="block block-system block-system-powered-by-block">
+  
+    
+      <div class="content">
+      <span>Powered by <a href="https://www.drupal.org">Drupal</a></span>
+    </div>
+  </div>
+
+  </div>
+
+          </div>
+              </div>
+    </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    
+  </body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://code.metcarob.com/core/misc/favicon.ico" type="image/png" />
+<link rel="canonical" href="162.html" />
+<link rel="shortlink" href="162.html" />
+<link rel="revision" href="162.html" />
+
+    <title>CI Server Build | code.metcarob.com</title>
+    <link rel="stylesheet" media="all" href="https://code.metcarob.com/core/assets/vendor/normalize-css/normalize.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/misc/normalize-fixes.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/ajax-progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/align.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/autocomplete-loading.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/fieldgroup.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/container-inline.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/clearfix.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/details.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/hidden.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/item-list.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/js.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/nowrap.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/position-container.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/progress.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/reset-appearance.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/resize.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/sticky-header.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-counter.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-counters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/system-status-report-general-info.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tabledrag.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tablesort.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/system/components/tree-child.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/stable/css/views/views.module.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../modules/contrib/geshifilter/assets/css/geshifilter.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/base/elements.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/layout.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/action-links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/collapse-processed.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/container-inline.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/details.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/exposed-filters.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/icons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/inline-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/links.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/more-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabledrag.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tableselect.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tablesort.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/textarea.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/classy/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/book.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/breadcrumb.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/captions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/comments.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/contextual.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/demo-block.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/dropbutton.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-top.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/feed-icon.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/field.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/forum.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/header.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/help.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/highlighted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/item-list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list-group.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/list.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/main-content.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/messages.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/node-preview.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/page-title.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/pager.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/panel.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/primary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-form.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/search-results.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/secondary-menu.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/shortcut.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/skip-link.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/sidebar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-branding.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/site-footer.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/table.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tablesort-indicator.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/tabs.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/text-formatted.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/toolbar.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/featured-bottom.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/password-suggestions.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui.widget.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/vertical-tabs.component.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/views.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/buttons.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/image-button.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="https://code.metcarob.com/core/themes/bartik/css/components/ui-dialog.css?qzj0sr" />
+<link rel="stylesheet" media="all" href="../../sites/default/files/color/bartik-8954c513/colors.css%3Fqzj0sr.css" />
+<link rel="stylesheet" media="print" href="https://code.metcarob.com/core/themes/bartik/css/print.css?qzj0sr" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first path-node page-node-type-article">
+        <a href="162.html#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner">
+      <div class="section layout-container clearfix">
+        
+          <div class="clearfix region region-header">
+    <div id="block-googlesearch" class="block block-block-content block-block-contenta7ef6e2d-b424-48f1-a41c-e403d844ec1d">
+  
+      <h2>Google Search</h2>
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><form action="https://www.google.com/search" method="get" class="search-form">
+  <input type="hidden" name="q" value="site:code.metcarob.com" />
+
+  <input
+    type="search"
+    name="q"
+    placeholder="Search this site..."
+    title="Search this site"
+    size="15"
+    maxlength="128"
+    class="form-search"
+  />
+
+  <input type="submit" value="Search" class="search-form__submit button" />
+</form></div>
+      
+    </div>
+  </div>
+<div id="block-bartik-branding" class="clearfix site-branding block block-system block-system-branding-block">
+  
+    
+        <a href="../../index.html" rel="home" class="site-branding__logo">
+      <img src="../../sites/default/files/coder_symbol_small.png" alt="Home" />
+    </a>
+        <div class="site-branding__text">
+              <div class="site-branding__name">
+          <a href="../../index.html" title="Home" rel="home">code.metcarob.com</a>
+        </div>
+                    <div class="site-branding__slogan">Robert Metcalf's Personal Notebook and Blog Site</div>
+          </div>
+  </div>
+<div id="block-replacementsitebranding" class="block block-block-content block-block-content2044453f-0fb2-421e-9e00-7fde9f4d1bf0">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p align="right">
+<a href="http://www.twitter.com/@metcarob">@metcarob on Twitter</a><br />
+<a href="https://github.com/rmetcalf9">rmetcalf9 on GitHub</a> and <a href="https://gitlab.com/rmetcalf9">GitLab</a><br />
+<a href="https://www.linkedin.com/in/robertjamesmetcalf/">robertjamesmetcalf on LinkedIn</a>
+</p>
+</div>
+      
+    </div>
+  </div>
+
+  </div>
+
+          <div class="region region-primary-menu">
+    
+<nav role="navigation" aria-labelledby="block-bartik-main-menu-menu" id="block-bartik-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-bartik-main-menu-menu">Main navigation</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-bartik-main-menu"></div>
+      <div class="menu-toggle-target" id="hide-block-bartik-main-menu"></div>
+      <a class="menu-toggle" href="162.html#show-block-bartik-main-menu">Show &mdash; Main navigation</a>
+      <a class="menu-toggle menu-toggle--hide" href="162.html#hide-block-bartik-main-menu">Hide &mdash; Main navigation</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../my-blog.html" title="Robert Metcalfs Blog" data-drupal-link-system-path="my-blog">My Blog</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../all-articles.html" data-drupal-link-system-path="all-articles">All Rough Content</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../taxonomy-all-terms.html" data-drupal-link-system-path="taxonomy-all-terms">Taxonomy</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+      </div>
+    </header>
+          <div class="highlighted">
+        <aside class="layout-container section clearfix" role="complementary">
+            <div class="region region-highlighted">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper layout-container clearfix">
+      <div id="main" class="layout-main clearfix">
+          <div class="region region-breadcrumb">
+    <div id="block-bartik-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Breadcrumb</h2>
+    <ol>
+          <li>
+                  <a href="../index.html">Home</a>
+              </li>
+          <li>
+                  <a href="../node.html">Node</a>
+              </li>
+        </ol>
+  </nav>
+
+    </div>
+  </div>
+
+  </div>
+
+        <main id="content" class="column main-content" role="main">
+          <section class="section">
+            <a id="main-content" tabindex="-1"></a>
+              <div class="region region-content">
+    <div id="block-bartik-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+
+  <h1 class="title page-title"><span property="schema:name" class="field field--name-title field--type-string field--label-hidden">CI Server Build</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-bartik-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+<article data-history-node-id="162" role="article" about="/index.php/node/162" typeof="schema:Article" class="node node--type-article node--promoted node--view-mode-full clearfix">
+  <header>
+    
+            <span property="schema:name" content="CI Server Build" class="rdf-meta hidden"></span>
+  <span property="schema:interactionCount" content="UserComments:0" class="rdf-meta hidden"></span>
+
+          <div class="node__meta">
+        <article typeof="schema:Person" about="/user/1" class="profile">
+  </article>
+
+        <span>
+          Submitted by <span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"><span lang="" about="/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="">code_admin</span></span>
+ on <span property="schema:dateCreated" content="2018-07-25T09:33:20+00:00" class="field field--name-created field--type-created field--label-hidden">Wed, 07/25/2018 - 10:33</span>
+        </span>
+          <span property="schema:dateCreated" content="2018-07-25T09:33:20+00:00" class="rdf-meta hidden"></span>
+
+      </div>
+      </header>
+  <div class="node__content clearfix">
+    
+            <div property="schema:text" class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>My build process to build a Simple CI Server</p>
+<p>My aim is to get a CI server which<br />
+- checks out code from git<br />
+- runs maven<br />
+- uses sqlplus to install files to external DB</p>
+<h1>Step - Basic Setup</h1>
+<p>Created a VM for Ubuntu 64bit. Gave it 8gb Ram<br />
+Created a dynamically allocated HD. 100Gb<br />
+Installed Ubuntu Server 16.04</p>
+<p>Hostname: simpleciserver<br />
+User: robert<br />
+Encrypt Home: No</p>
+<p>Software selection:<br />
+standard system utilities<br />
+OpenSSH server</p>
+<p>Configured Virtual Machine NAT routing SSH Rule to route port 2222 to port 22<br />
+Added authorized_key file for user robert</p>
+<h1>Step - Install SQL*Plus and connect to DB server on host machine</h1>
+<p>(This section is documented <a href="https://help.ubuntu.com/community/Oracle%20Instant%20Client">https://help.ubuntu.com/community/Oracle%20Instant%20Client</a>)<br />
+From<br />
+<a href="http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html">http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html</a></p>
+<p>download linux 64bit client:<br />
+(basic, JDBC Supplement, and SQL-Plus)<br />
+oracle-instantclient12.1-basic-12.1.0.2.0-1.x86_64.rpm<br />
+oracle-instantclient12.1-jdbc-12.1.0.2.0-1.x86_64.rpm<br />
+oracle-instantclient12.1-sqlplus-12.1.0.2.0-1.x86_64.rpm</p>
+<p>Use FileZilla to upload to ~/tmp</p>
+<p>sudo apt-get install alien<br />
+sudo alien -i oracle-instantclient12.1-basic-12.1.0.2.0-1.x86_64.rpm<br />
+sudo alien -i oracle-instantclient12.1-jdbc-12.1.0.2.0-1.x86_64.rpm<br />
+sudo alien -i oracle-instantclient12.1-sqlplus-12.1.0.2.0-1.x86_64.rpm</p>
+<p>export LD_LIBRARY_PATH=/usr/lib/oracle/12.1/client64/lib/${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}<br />
+sudo apt-get install libaio1</p>
+<p>sudo sudo vi /etc/profile.d/oracle.sh &amp;&amp; sudo chmod o+r /etc/profile.d/oracle.sh</p>
+<p>Add the line:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">export ORACLE_HOME=/usr/lib/oracle/12.1/client64</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">export LD_LIBRARY_PATH=/usr/lib/oracle/12.1/client64/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}</div>
+</li>
+</ol>
+</div>
+</div>
+<p>sudo vi /etc/ld.so.conf.d/oracle.conf &amp;&amp; sudo chmod o+r /etc/ld.so.conf.d/oracle.conf</p>
+<p>Add the line:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">/usr/lib/oracle/12.1/client64/lib/</div>
+</li>
+</ol>
+</div>
+</div>
+<p>sudo cp /usr/bin/sqlplus64 /usr/bin/sqlplus</p>
+<p>sqlplus username/password@//dbhost:1521/SID</p>
+<h1>Setup JDK</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">sudo apt-get install openjdk-8-jdk</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Setup default java home</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">sudo vi /etc/environment</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Add:<br />
+JAVA_HOME="/usr/lib/jvm/default-java"</p>
+<h1>Setup Maven</h1>
+<h2>Install</h2>
+<p>sudo apt install maven</p>
+<p>mvn -version</p>
+<h2>Create default settings file</h2>
+<p>The default settings file gives the repo username for deploying:</p>
+<p>This file is "settings.xml"<br />
+on linux it is stored in ~/.m2/<br />
+on Windows it is storedin C:\Users\USER&#46;m2</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&lt;settings xmlns=&quot;<a href="http://maven.apache.org/SETTINGS/1.0.0&amp;quot">http://maven.apache.org/SETTINGS/1.0.0&amp;quot</a>;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; xmlns:xsi=&quot;<a href="http://www.w3.org/2001/XMLSchema-instance&amp;quot">http://www.w3.org/2001/XMLSchema-instance&amp;quot</a>;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; xsi:schemaLocation=&quot;<a href="http://maven.apache.org/SETTINGS/1.0.0">http://maven.apache.org/SETTINGS/1.0.0</a></div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a href="https://maven.apache.org/xsd/settings-1.0.0.xsd&quot;&amp;gt">https://maven.apache.org/xsd/settings-1.0.0.xsd&quot;&amp;gt</a>;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;localRepository/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;interactiveMode/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;usePluginRegistry/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;offline/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;pluginGroups/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;servers&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;server&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;id&gt;ssh-snapshot-repository&lt;/id&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&lt;username&gt;maven_repo&lt;/username&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/server&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;server&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;id&gt;ssh-repository&lt;/id&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&lt;username&gt;maven_repo&lt;/username&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/server&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;/servers&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;mirrors/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;proxies/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;profiles/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&nbsp; &nbsp; &nbsp; &lt;activeProfiles/&gt;</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">&lt;/settings&gt;</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Generate openssl keys</h1>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa</div>
+</li>
+</ol>
+</div>
+</div>
+<h1>Add public keys where required</h1>
+<ul>
+<li>Add public key to git repo</li>
+</ul>
+<h1>Setup directory for deployable artifacts</h1>
+<p>mkdir -p ~/deployable_artifacts</p>
+<h1>** NO LONGER NEEDED ** Getting Flyway working</h1>
+<p>goto <a href="http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-112010-090769.html">http://www.oracle.com/technetwork/database/enterprise-edition/jdbc-1120…</a><br />
+and download ojdbc6.jar<br />
+goto <a href="https://github.com/hilverd/vagrant-ubuntu-oracle-xe/blob/master/oracle-jdbc/pom.xml">https://github.com/hilverd/vagrant-ubuntu-oracle-xe/blob/master/oracle-…</a> and download pom.xml<br />
+upload both files to ~/tmp directory</p>
+<p>run:<br />
+mvn install:install-file -Dfile=~/tmp/ojdbc6.jar -DpomFile=pom.xml</p>
+<h1>TODO Install ciutils</h1>
+<p>Set Home<br />
+sudo vi /etc/environment<br />
+add<br />
+CIUTILS_HOME=/home/robert/ciutils</p>
+<h1>Install Imperial Environment</h1>
+<p>Add environment var to point to location:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">sudo vi /etc/environment</div>
+</li>
+</ol>
+</div>
+</div>
+<p>add the line</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">CIICENV_HOME=/home/robert/ic_ci_env</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Create the directory structure:</p>
+<div class="geshifilter">
+<div class="text geshifilter-text" style="font-family:monospace;">
+<ol>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">mkdir ${CIICENV_HOME}</div>
+</li>
+<li style="font-family: monospace; font-weight: normal;">
+<div style="font-family: monospace; font-weight: normal; font-style: normal">mkdir ${CIICENV_HOME}/dev</div>
+</li>
+</ol>
+</div>
+</div>
+<p>Place needed files into ~/ic_ci_env/dev directory (soadb.properties etc.)<br />
+If required repeat for test, dev2, etc.</p>
+<p>TODO Change this to using a git repo for DEV as the source<br />
+Note: This is for DEV only. Production will have a different structure</p>
+<h1>Test installing sample schema</h1>
+<p>cd ~/deployable_artifacts<br />
+git clone <a href="mailto:git@gitlab.com">git@gitlab.com</a>:rmetcalf9/ICSchema_SAMPLE_SCHEMA.git<br />
+cd ~/deployable_artifacts/ICSchema_SAMPLE_SCHEMA<br />
+mvn install<br />
+mvn deploy -Dcmd.env=dev</p>
+<h1>Other steps</h1>
+<p>Before deploying you must ssh to the repo server and accept the host key</p>
+</div>
+      <div class="field field--name-field-tags field--type-entity-reference field--label-above clearfix">
+      <h3 class="field__label">Tags</h3>
+    <ul class="links field__items">
+          <li><a href="../taxonomy/term/5.html" property="schema:about" hreflang="en">Oracle</a></li>
+          <li><a href="../taxonomy/term/4.html" property="schema:about" hreflang="en">PLSQL</a></li>
+          <li><a href="../taxonomy/term/52.html" property="schema:about" hreflang="en">Maven</a></li>
+          <li><a href="../taxonomy/term/56.html" property="schema:about" hreflang="en">Flyway</a></li>
+      </ul>
+</div>
+<section rel="schema:comment" class="field field--name-comment field--type-comment field--label-above comment-wrapper">
+  
+  
+
+  
+</section>
+
+  <div class="field field--name-field-rjm-article-type field--type-list-string field--label-above">
+    <div class="field__label">RJM Article Type</div>
+              <div class="field__item">Work Notes</div>
+          </div>
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+  </div>
+
+          </section>
+        </main>
+                  <div id="sidebar-first" class="column sidebar">
+            <aside class="section" role="complementary">
+                <div class="region region-sidebar-first">
+    <div class="views-element-container block block-views block-views-blockrjm-blog-block-1" id="block-views-block-rjm-blog-block-1">
+  
+      <h2><a href="../../my-blog.html">Roberts Blog</a></h2>
+    
+      <div class="content">
+      <div><div class="view view-rjm-blog view-id-rjm_blog view-display-id-block_1 js-view-dom-id-9b455a37ebe05ce1d1e7c95afded1fa5c681d45c65ed76eb44a2f0d933b37efe">
+  
+    
+      <div class="view-header">
+      
+    </div>
+      
+      <div class="view-content">
+      <table class="views-table views-view-table cols-0">
+      <tbody>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-30T12:00:00Z" class="datetime">30-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/294.html" hreflang="en">How can growing a startup engineering team slow down production?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-12-23T12:00:00Z" class="datetime">23-Dec-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/261.html" hreflang="en">Introducing Challengeswipe.com</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-10-28T12:00:00Z" class="datetime">28-Oct-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/290.html" hreflang="en">3 Ways for Container based microservices to verify JWT tokens</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-06-01T12:00:00Z" class="datetime">01-Jun-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/280.html" hreflang="en">Building and Testing Caching Object Store</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-05-18T12:00:00Z" class="datetime">18-May-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/279.html" hreflang="en">Adding Caching to my DynamoDB based saas app</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-08T12:00:00Z" class="datetime">08-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/271.html" hreflang="en">How the URL frees your data from documents!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2020-03-01T12:00:00Z" class="datetime">01-Mar-20</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/268.html" hreflang="en">How do you keep track of your integrations?</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-08-23T12:00:00Z" class="datetime">23-Aug-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/257.html" hreflang="en">How my microservice approach to DynamoDB accidentally beat vendor lock-in!</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-07-17T12:00:00Z" class="datetime">17-Jul-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/256.html" hreflang="en">API thinking Vs SOA thinking</a>          </td>
+              </tr>
+          <tr>
+                                                                                        <td class="views-field views-field-field-published-date"><time datetime="2019-05-03T12:00:00Z" class="datetime">03-May-19</time>
+          </td>
+                                                                                        <td class="views-field views-field-title"><a href="../../node/253.html" hreflang="en">Getting around mixed content errors when using Snaplogic XML Parser</a>          </td>
+              </tr>
+      </tbody>
+</table>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+
+<nav role="navigation" aria-labelledby="block-rjmleftmenu-menu" id="block-rjmleftmenu" class="block block-menu navigation menu--rjm-left-menu">
+      
+  <h2 id="block-rjmleftmenu-menu">My Rough Content</h2>
+  
+
+        <div class="content">
+            <div class="menu-toggle-target menu-toggle-target-show" id="show-block-rjmleftmenu"></div>
+      <div class="menu-toggle-target" id="hide-block-rjmleftmenu"></div>
+      <a class="menu-toggle" href="162.html#show-block-rjmleftmenu">Show &mdash; My Rough Content</a>
+      <a class="menu-toggle menu-toggle--hide" href="162.html#hide-block-rjmleftmenu">Hide &mdash; My Rough Content</a>
+      
+              <ul class="clearfix menu">
+                    <li class="menu-item">
+        <a href="../../articles/work-notes.html" data-drupal-link-system-path="articles/work-notes">Work Notes</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/quick-reference.html" data-drupal-link-system-path="articles/quick-reference">Quick Reference</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/step-by-step.html" data-drupal-link-system-path="articles/step-by-step">Step by Step</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/useful-list.html" data-drupal-link-system-path="articles/useful-list">Useful List</a>
+              </li>
+                <li class="menu-item">
+        <a href="../../articles/public-article.html" data-drupal-link-system-path="articles/public-article">Public Article</a>
+              </li>
+        </ul>
+  
+
+
+    </div>
+  </nav>
+
+  </div>
+
+            </aside>
+          </div>
+                      </div>
+    </div>
+        <footer class="site-footer">
+      <div class="layout-container">
+                          <div class="site-footer__bottom">
+              <div class="region region-footer-fifth">
+    <div id="block-bartik-powered" class="block block-system block-system-powered-by-block">
+  
+    
+      <div class="content">
+      <span>Powered by <a href="https://www.drupal.org">Drupal</a></span>
+    </div>
+  </div>
+
+  </div>
+
+          </div>
+              </div>
+    </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    
+  </body>
+</html>

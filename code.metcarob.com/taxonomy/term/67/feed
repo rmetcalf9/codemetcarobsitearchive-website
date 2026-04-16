@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://code.metcarob.com/">
+  <channel>
+    <title>Python</title>
+    <link>https://code.metcarob.com/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Python load test exmaple</title>
+  <link>https://code.metcarob.com/node/288</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Python load test exmaple&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2020-09-23T08:44:54+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 09/23/2020 - 09:44&lt;/span&gt;
+</description>
+  <pubDate>Wed, 23 Sep 2020 08:44:54 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">288 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Python DateTime</title>
+  <link>https://code.metcarob.com/node/242</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Python DateTime&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-01-12T12:07:08+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Sat, 01/12/2019 - 12:07&lt;/span&gt;
+</description>
+  <pubDate>Sat, 12 Jan 2019 12:07:08 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">242 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Azure API Access in Python</title>
+  <link>https://code.metcarob.com/node/274</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Azure API Access in Python&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2020-03-29T08:18:11+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Sun, 03/29/2020 - 09:18&lt;/span&gt;
+</description>
+  <pubDate>Sun, 29 Mar 2020 08:18:11 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">274 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Python Notes</title>
+  <link>https://code.metcarob.com/node/202</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Python Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-30T12:26:58+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/30/2018 - 13:26&lt;/span&gt;
+</description>
+  <pubDate>Mon, 30 Jul 2018 12:26:58 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">202 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>A Python Docker image</title>
+  <link>https://code.metcarob.com/node/250</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;A Python Docker image&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-04-11T14:52:59+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Thu, 04/11/2019 - 15:52&lt;/span&gt;
+</description>
+  <pubDate>Thu, 11 Apr 2019 14:52:59 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">250 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Testing pymysql and SQLAlchemy connections to mysql </title>
+  <link>https://code.metcarob.com/node/249</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Testing pymysql and SQLAlchemy connections to mysql &lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-04-05T09:08:38+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 04/05/2019 - 10:08&lt;/span&gt;
+</description>
+  <pubDate>Fri, 05 Apr 2019 09:08:38 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">249 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Python3 Exception Notes</title>
+  <link>https://code.metcarob.com/node/248</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Python3 Exception Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-03-27T11:49:54+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 03/27/2019 - 11:49&lt;/span&gt;
+</description>
+  <pubDate>Wed, 27 Mar 2019 11:49:54 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">248 at https://code.metcarob.com</guid>
+    </item>
+
+  </channel>
+</rss>

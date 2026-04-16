@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://code.metcarob.com/index.php/">
+  <channel>
+    <title>E-Business Suite</title>
+    <link>https://code.metcarob.com/index.php/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Oracle EBuziness Event Notes</title>
+  <link>https://code.metcarob.com/index.php/node/149</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Oracle EBuziness Event Notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T14:04:23+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 15:04&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 14:04:23 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">149 at https://code.metcarob.com</guid>
+    <comments>https://code.metcarob.com/index.php/node/149#comments</comments>
+    </item>
+<item>
+  <title>General Query to find data from HRMS</title>
+  <link>https://code.metcarob.com/index.php/node/110</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;General Query to find data from HRMS&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-23T08:25:21+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Mon, 07/23/2018 - 09:25&lt;/span&gt;
+</description>
+  <pubDate>Mon, 23 Jul 2018 08:25:21 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">110 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>XMLPublisher Oracle e-business suite notes</title>
+  <link>https://code.metcarob.com/index.php/node/90</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;XMLPublisher Oracle e-business suite notes&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-20T12:13:37+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 07/20/2018 - 13:13&lt;/span&gt;
+</description>
+  <pubDate>Fri, 20 Jul 2018 12:13:37 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">90 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>FNDLOAD usage</title>
+  <link>https://code.metcarob.com/index.php/node/91</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;FNDLOAD usage&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-20T12:15:00+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 07/20/2018 - 13:15&lt;/span&gt;
+</description>
+  <pubDate>Fri, 20 Jul 2018 12:15:00 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">91 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Create Symbolic Link to run Bash Script as Oracle Program</title>
+  <link>https://code.metcarob.com/index.php/node/89</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Create Symbolic Link to run Bash Script as Oracle Program&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-20T12:12:51+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 07/20/2018 - 13:12&lt;/span&gt;
+</description>
+  <pubDate>Fri, 20 Jul 2018 12:12:51 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">89 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>List a parent request and all its children</title>
+  <link>https://code.metcarob.com/index.php/node/76</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;List a parent request and all its children&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-20T11:48:17+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 07/20/2018 - 12:48&lt;/span&gt;
+</description>
+  <pubDate>Fri, 20 Jul 2018 11:48:17 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">76 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Find Responsibility a Concurrent Request is attached to</title>
+  <link>https://code.metcarob.com/index.php/node/67</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Find Responsibility a Concurrent Request is attached to&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-18T10:24:21+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/18/2018 - 11:24&lt;/span&gt;
+</description>
+  <pubDate>Wed, 18 Jul 2018 10:24:21 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">67 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Special Information Types</title>
+  <link>https://code.metcarob.com/index.php/node/65</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Special Information Types&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-17T13:11:27+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Tue, 07/17/2018 - 14:11&lt;/span&gt;
+</description>
+  <pubDate>Tue, 17 Jul 2018 13:11:27 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">65 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Valueset</title>
+  <link>https://code.metcarob.com/index.php/node/59</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Valueset&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-17T13:05:12+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Tue, 07/17/2018 - 14:05&lt;/span&gt;
+</description>
+  <pubDate>Tue, 17 Jul 2018 13:05:12 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">59 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Application Utilities Lookups</title>
+  <link>https://code.metcarob.com/index.php/node/60</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Application Utilities Lookups&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-17T13:05:51+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Tue, 07/17/2018 - 14:05&lt;/span&gt;
+</description>
+  <pubDate>Tue, 17 Jul 2018 13:05:51 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">60 at https://code.metcarob.com</guid>
+    </item>
+
+  </channel>
+</rss>

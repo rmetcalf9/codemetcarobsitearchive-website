@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://code.metcarob.com/index.php/">
+  <channel>
+    <title>MySQL</title>
+    <link>https://code.metcarob.com/index.php/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Testing pymysql and SQLAlchemy connections to mysql </title>
+  <link>https://code.metcarob.com/index.php/node/249</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Testing pymysql and SQLAlchemy connections to mysql &lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2019-04-05T09:08:38+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Fri, 04/05/2019 - 10:08&lt;/span&gt;
+</description>
+  <pubDate>Fri, 05 Apr 2019 09:08:38 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">249 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>Create a quick testing mysql database</title>
+  <link>https://code.metcarob.com/index.php/node/167</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;Create a quick testing mysql database&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-25T09:37:20+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/25/2018 - 10:37&lt;/span&gt;
+</description>
+  <pubDate>Wed, 25 Jul 2018 09:37:20 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">167 at https://code.metcarob.com</guid>
+    </item>
+<item>
+  <title>MySQL</title>
+  <link>https://code.metcarob.com/index.php/node/21</link>
+  <description>&lt;span property="schema:name" class="field field--name-title field--type-string field--label-hidden"&gt;MySQL&lt;/span&gt;
+&lt;span rel="schema:author" class="field field--name-uid field--type-entity-reference field--label-hidden"&gt;&lt;span lang="" about="https://code.metcarob.com/index.php/user/1" typeof="schema:Person" property="schema:name" datatype="" xml:lang=""&gt;code_admin&lt;/span&gt;&lt;/span&gt;
+&lt;span property="schema:dateCreated" content="2018-07-11T17:46:06+00:00" class="field field--name-created field--type-created field--label-hidden"&gt;Wed, 07/11/2018 - 18:46&lt;/span&gt;
+</description>
+  <pubDate>Wed, 11 Jul 2018 17:46:06 +0000</pubDate>
+    <dc:creator>code_admin</dc:creator>
+    <guid isPermaLink="false">21 at https://code.metcarob.com</guid>
+    </item>
+
+  </channel>
+</rss>
